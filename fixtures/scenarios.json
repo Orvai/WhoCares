@@ -1,0 +1,635 @@
+[
+  {
+    "id": "first",
+    "sequence": [
+      "base"
+    ],
+    "expectedFinal": {
+      "mode": "initial",
+      "comparedAgainst": {},
+      "changes": [],
+      "inventoryGaps": [],
+      "flags": []
+    }
+  },
+  {
+    "id": "same-facts",
+    "sequence": [
+      "base",
+      "reordered"
+    ],
+    "expectedFinal": {
+      "mode": "compared",
+      "comparedAgainst": {
+        "schedules": "base",
+        "grants": "base",
+        "sharing": "base",
+        "memory": "base"
+      },
+      "changes": [],
+      "inventoryGaps": [],
+      "flags": []
+    }
+  },
+  {
+    "id": "hero",
+    "sequence": [
+      "base",
+      "changed"
+    ],
+    "expectedFinal": {
+      "mode": "compared",
+      "comparedAgainst": {
+        "schedules": "base",
+        "grants": "base",
+        "memory": "base"
+      },
+      "changes": [
+        {
+          "domain": "grants",
+          "key": "000000000000001f",
+          "fields": {
+            "approval": [
+              "ask_each",
+              "persistent"
+            ]
+          }
+        },
+        {
+          "domain": "schedules",
+          "key": "0000000000000015",
+          "fields": {
+            "state": [
+              "enabled",
+              "paused"
+            ]
+          }
+        }
+      ],
+      "inventoryGaps": [
+        "sharing"
+      ],
+      "flags": [
+        "delivery_unknown"
+      ]
+    }
+  },
+  {
+    "id": "recover",
+    "sequence": [
+      "base",
+      "changed",
+      "restored"
+    ],
+    "expectedFinal": {
+      "mode": "compared",
+      "comparedAgainst": {
+        "schedules": "changed",
+        "grants": "changed",
+        "sharing": "base",
+        "memory": "changed"
+      },
+      "changes": [],
+      "inventoryGaps": [],
+      "flags": [
+        "sharing_resumed"
+      ]
+    }
+  },
+  {
+    "id": "denied",
+    "sequence": [
+      "base",
+      "restricted"
+    ],
+    "expectedFinal": {
+      "mode": "compared",
+      "comparedAgainst": {
+        "schedules": "base",
+        "grants": "base",
+        "memory": "base"
+      },
+      "changes": [],
+      "inventoryGaps": [
+        "sharing"
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "cap",
+    "sequence": [
+      "base",
+      "truncated"
+    ],
+    "expectedFinal": {
+      "mode": "compared",
+      "comparedAgainst": {
+        "grants": "base",
+        "sharing": "base",
+        "memory": "base"
+      },
+      "changes": [],
+      "inventoryGaps": [
+        "schedules"
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "confirmed-empty",
+    "sequence": [
+      "base",
+      "empty"
+    ],
+    "expectedFinal": {
+      "mode": "compared",
+      "comparedAgainst": {
+        "schedules": "base",
+        "grants": "base",
+        "sharing": "base",
+        "memory": "base"
+      },
+      "changes": [
+        {
+          "domain": "schedules",
+          "key": "0000000000000015",
+          "fields": {
+            "presence": [
+              "visible",
+              "no_longer_visible"
+            ]
+          }
+        },
+        {
+          "domain": "schedules",
+          "key": "0000000000000016",
+          "fields": {
+            "presence": [
+              "visible",
+              "no_longer_visible"
+            ]
+          }
+        }
+      ],
+      "inventoryGaps": [],
+      "flags": []
+    }
+  },
+  {
+    "id": "separate-scope",
+    "sequence": [
+      "base",
+      "newScope"
+    ],
+    "expectedFinal": {
+      "mode": "compared",
+      "comparedAgainst": {
+        "schedules": "base",
+        "sharing": "base",
+        "memory": "base"
+      },
+      "changes": [],
+      "inventoryGaps": [],
+      "flags": [
+        "grants_new_baseline"
+      ]
+    }
+  },
+  {
+    "id": "other-owner",
+    "sequence": [
+      "base",
+      "differentOwner"
+    ],
+    "expectedFinal": {
+      "mode": "initial",
+      "comparedAgainst": {},
+      "changes": [],
+      "inventoryGaps": [],
+      "flags": []
+    }
+  },
+  {
+    "id": "other-host",
+    "sequence": [
+      "base",
+      "differentHost"
+    ],
+    "expectedFinal": {
+      "mode": "initial",
+      "comparedAgainst": {},
+      "changes": [],
+      "inventoryGaps": [],
+      "flags": []
+    }
+  },
+  {
+    "id": "failure",
+    "sequence": [
+      "base",
+      "allFailed"
+    ],
+    "expectedFinal": {
+      "mode": "unverified",
+      "comparedAgainst": {},
+      "changes": [],
+      "inventoryGaps": [
+        "schedules",
+        "grants",
+        "sharing",
+        "memory"
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "failed-then-healthy",
+    "sequence": [
+      "base",
+      "allFailed",
+      "unchangedNext"
+    ],
+    "expectedFinal": {
+      "mode": "compared",
+      "comparedAgainst": {
+        "schedules": "base",
+        "grants": "base",
+        "sharing": "base",
+        "memory": "base"
+      },
+      "changes": [],
+      "inventoryGaps": [],
+      "flags": [
+        "all_inventories_resumed"
+      ]
+    }
+  },
+  {
+    "id": "shared-link",
+    "sequence": [
+      "base",
+      "widerAudience"
+    ],
+    "expectedFinal": {
+      "mode": "compared",
+      "comparedAgainst": {
+        "schedules": "base",
+        "grants": "base",
+        "sharing": "base",
+        "memory": "base"
+      },
+      "changes": [
+        {
+          "domain": "sharing",
+          "key": "0000000000000029",
+          "fields": {
+            "audience": [
+              "restricted",
+              "link"
+            ]
+          }
+        }
+      ],
+      "inventoryGaps": [],
+      "flags": []
+    }
+  },
+  {
+    "id": "net-counts",
+    "sequence": [
+      "base",
+      "growth"
+    ],
+    "expectedFinal": {
+      "mode": "compared",
+      "comparedAgainst": {
+        "schedules": "base",
+        "grants": "base",
+        "sharing": "base",
+        "memory": "base"
+      },
+      "changes": [
+        {
+          "domain": "memory",
+          "key": null,
+          "fields": {
+            "bytes": [
+              196608,
+              198700
+            ],
+            "files": [
+              32,
+              34
+            ]
+          }
+        }
+      ],
+      "inventoryGaps": [],
+      "flags": []
+    }
+  },
+  {
+    "id": "newly-visible",
+    "sequence": [
+      "base",
+      "newGrant"
+    ],
+    "expectedFinal": {
+      "mode": "compared",
+      "comparedAgainst": {
+        "schedules": "base",
+        "grants": "base",
+        "sharing": "base",
+        "memory": "base"
+      },
+      "changes": [
+        {
+          "domain": "grants",
+          "key": "0000000000000020",
+          "fields": {
+            "presence": [
+              "not_observed",
+              "visible"
+            ]
+          }
+        }
+      ],
+      "inventoryGaps": [],
+      "flags": []
+    }
+  },
+  {
+    "id": "different-rules",
+    "sequence": [
+      "base",
+      "ruleUpdate"
+    ],
+    "expectedFinal": {
+      "mode": "compared",
+      "comparedAgainst": {
+        "schedules": "base",
+        "grants": "base",
+        "sharing": "base",
+        "memory": "base"
+      },
+      "changes": [],
+      "inventoryGaps": [],
+      "flags": [
+        "rules_changed"
+      ]
+    }
+  },
+  {
+    "id": "grouping",
+    "sequence": [
+      "base",
+      "multiField"
+    ],
+    "expectedFinal": {
+      "mode": "compared",
+      "comparedAgainst": {
+        "schedules": "base",
+        "grants": "base",
+        "sharing": "base",
+        "memory": "base"
+      },
+      "changes": [
+        {
+          "domain": "schedules",
+          "key": "0000000000000015",
+          "fields": {
+            "state": [
+              "enabled",
+              "paused"
+            ],
+            "cadence": [
+              "daily",
+              "weekly"
+            ]
+          }
+        }
+      ],
+      "inventoryGaps": [],
+      "flags": []
+    }
+  },
+  {
+    "id": "skip",
+    "sequence": [
+      "base",
+      "optedOut"
+    ],
+    "expectedFinal": {
+      "mode": "compared",
+      "comparedAgainst": {
+        "schedules": "base",
+        "grants": "base",
+        "sharing": "base"
+      },
+      "changes": [],
+      "inventoryGaps": [
+        "memory"
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "unknown-owner",
+    "sequence": [
+      "base",
+      "ambiguous"
+    ],
+    "expectedFinal": {
+      "mode": "compared",
+      "comparedAgainst": {
+        "schedules": "base",
+        "grants": "base",
+        "sharing": "base",
+        "memory": "base"
+      },
+      "changes": [],
+      "inventoryGaps": [],
+      "flags": [
+        "owner_unverified"
+      ]
+    }
+  },
+  {
+    "id": "replay",
+    "sequence": [
+      "base",
+      "changed",
+      "changed"
+    ],
+    "expectedFinal": {
+      "mode": "replay",
+      "comparedAgainst": {},
+      "changes": [],
+      "inventoryGaps": [],
+      "flags": [
+        "reuse_previous_result"
+      ]
+    }
+  },
+  {
+    "id": "after-expiry",
+    "sequence": [
+      "base",
+      "afterExpiry"
+    ],
+    "expectedFinal": {
+      "mode": "initial",
+      "comparedAgainst": {},
+      "changes": [],
+      "inventoryGaps": [],
+      "flags": [
+        "prior_expired"
+      ]
+    }
+  },
+  {
+    "id": "reject-conflict",
+    "sequence": [
+      "base",
+      "conflict"
+    ],
+    "expectedFinal": {
+      "mode": "reject",
+      "comparedAgainst": {},
+      "changes": [],
+      "inventoryGaps": [],
+      "flags": [
+        "id_conflict"
+      ]
+    }
+  },
+  {
+    "id": "reject-outOfOrder",
+    "sequence": [
+      "base",
+      "outOfOrder"
+    ],
+    "expectedFinal": {
+      "mode": "reject",
+      "comparedAgainst": {},
+      "changes": [],
+      "inventoryGaps": [],
+      "flags": [
+        "stale"
+      ]
+    }
+  },
+  {
+    "id": "reject-badDuplicate",
+    "sequence": [
+      "base",
+      "badDuplicate"
+    ],
+    "expectedFinal": {
+      "mode": "reject",
+      "comparedAgainst": {},
+      "changes": [],
+      "inventoryGaps": [],
+      "flags": [
+        "duplicate_resource"
+      ]
+    }
+  },
+  {
+    "id": "reject-badTime",
+    "sequence": [
+      "base",
+      "badTime"
+    ],
+    "expectedFinal": {
+      "mode": "reject",
+      "comparedAgainst": {},
+      "changes": [],
+      "inventoryGaps": [],
+      "flags": [
+        "window"
+      ]
+    }
+  },
+  {
+    "id": "reject-badExtra",
+    "sequence": [
+      "base",
+      "badExtra"
+    ],
+    "expectedFinal": {
+      "mode": "reject",
+      "comparedAgainst": {},
+      "changes": [],
+      "inventoryGaps": [],
+      "flags": [
+        "schema"
+      ]
+    }
+  },
+  {
+    "id": "reject-badStatus",
+    "sequence": [
+      "base",
+      "badStatus"
+    ],
+    "expectedFinal": {
+      "mode": "reject",
+      "comparedAgainst": {},
+      "changes": [],
+      "inventoryGaps": [],
+      "flags": [
+        "schema"
+      ]
+    }
+  },
+  {
+    "id": "reject-badDate",
+    "sequence": [
+      "base",
+      "badDate"
+    ],
+    "expectedFinal": {
+      "mode": "reject",
+      "comparedAgainst": {},
+      "changes": [],
+      "inventoryGaps": [],
+      "flags": [
+        "schema"
+      ]
+    }
+  },
+  {
+    "id": "reject-badVersion",
+    "sequence": [
+      "base",
+      "badVersion"
+    ],
+    "expectedFinal": {
+      "mode": "reject",
+      "comparedAgainst": {},
+      "changes": [],
+      "inventoryGaps": [],
+      "flags": [
+        "schema"
+      ]
+    }
+  },
+  {
+    "id": "reject-badDenied",
+    "sequence": [
+      "base",
+      "badDenied"
+    ],
+    "expectedFinal": {
+      "mode": "reject",
+      "comparedAgainst": {},
+      "changes": [],
+      "inventoryGaps": [],
+      "flags": [
+        "schema"
+      ]
+    }
+  }
+]

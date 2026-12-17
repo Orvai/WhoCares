@@ -1,0 +1,24 @@
+{
+  "name": "ai-doctor",
+  "version": "0.1.0",
+  "description": "Review changes to an assistant's tasks and access with dated evidence.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "demo": "node src/demo.ts",
+    "test": "node --test test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck && npm test && npm run demo",
+    "test:browser": "npm run demo && node test/browser.ts",
+    "examples": "node src/demo.ts --examples"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "axe-core": "4.11.1",
+    "playwright": "1.58.2",
+    "typescript": "5.9.3"
+  }
+}

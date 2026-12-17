@@ -1,0 +1,931 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AI Doctor minimal private snapshot v1",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "rulesVersion": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9999
+    },
+    "platform": {
+      "type": "string",
+      "enum": [
+        "muse",
+        "dot",
+        "duet",
+        "instinct"
+      ]
+    },
+    "profileKey": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{16}$"
+    },
+    "scanId": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{16}$"
+    },
+    "capturedAt": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+    },
+    "domains": {
+      "type": "object",
+      "properties": {
+        "schedules": {
+          "type": "object",
+          "properties": {
+            "scopeKey": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{16}$"
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "complete",
+                "partial",
+                "unavailable",
+                "not_tested",
+                "failed"
+              ]
+            },
+            "reason": {
+              "type": "string",
+              "enum": [
+                "none",
+                "capped",
+                "unstable",
+                "missing_fields",
+                "denied",
+                "unsupported",
+                "skipped",
+                "timeout",
+                "read_error"
+              ]
+            },
+            "data": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "maxItems": 5000,
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "key": {
+                        "type": "string",
+                        "pattern": "^[a-f0-9]{16}$"
+                      },
+                      "state": {
+                        "type": "string",
+                        "enum": [
+                          "enabled",
+                          "paused"
+                        ]
+                      },
+                      "owner": {
+                        "type": "string",
+                        "enum": [
+                          "personal",
+                          "system",
+                          "unknown"
+                        ]
+                      },
+                      "cadence": {
+                        "type": "string",
+                        "enum": [
+                          "hourly",
+                          "daily",
+                          "weekly",
+                          "one_off",
+                          "other",
+                          "unknown"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "key",
+                      "state",
+                      "owner",
+                      "cadence"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "scopeKey",
+            "status",
+            "reason",
+            "data"
+          ],
+          "additionalProperties": false,
+          "oneOf": [
+            {
+              "properties": {
+                "status": {
+                  "const": "complete"
+                },
+                "reason": {
+                  "type": "string",
+                  "enum": [
+                    "none"
+                  ]
+                },
+                "data": {
+                  "not": {
+                    "type": "null"
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "status": {
+                  "const": "partial"
+                },
+                "reason": {
+                  "type": "string",
+                  "enum": [
+                    "capped",
+                    "unstable",
+                    "missing_fields"
+                  ]
+                },
+                "data": {}
+              }
+            },
+            {
+              "properties": {
+                "status": {
+                  "const": "unavailable"
+                },
+                "reason": {
+                  "type": "string",
+                  "enum": [
+                    "denied",
+                    "unsupported"
+                  ]
+                },
+                "data": {
+                  "type": "null"
+                }
+              }
+            },
+            {
+              "properties": {
+                "status": {
+                  "const": "not_tested"
+                },
+                "reason": {
+                  "type": "string",
+                  "enum": [
+                    "skipped"
+                  ]
+                },
+                "data": {
+                  "type": "null"
+                }
+              }
+            },
+            {
+              "properties": {
+                "status": {
+                  "const": "failed"
+                },
+                "reason": {
+                  "type": "string",
+                  "enum": [
+                    "timeout",
+                    "read_error"
+                  ]
+                },
+                "data": {
+                  "type": "null"
+                }
+              }
+            }
+          ]
+        },
+        "grants": {
+          "type": "object",
+          "properties": {
+            "scopeKey": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{16}$"
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "complete",
+                "partial",
+                "unavailable",
+                "not_tested",
+                "failed"
+              ]
+            },
+            "reason": {
+              "type": "string",
+              "enum": [
+                "none",
+                "capped",
+                "unstable",
+                "missing_fields",
+                "denied",
+                "unsupported",
+                "skipped",
+                "timeout",
+                "read_error"
+              ]
+            },
+            "data": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "maxItems": 5000,
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "key": {
+                        "type": "string",
+                        "pattern": "^[a-f0-9]{16}$"
+                      },
+                      "operation": {
+                        "type": "string",
+                        "enum": [
+                          "read",
+                          "write",
+                          "send"
+                        ]
+                      },
+                      "approval": {
+                        "type": "string",
+                        "enum": [
+                          "ask_each",
+                          "persistent"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "key",
+                      "operation",
+                      "approval"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "scopeKey",
+            "status",
+            "reason",
+            "data"
+          ],
+          "additionalProperties": false,
+          "oneOf": [
+            {
+              "properties": {
+                "status": {
+                  "const": "complete"
+                },
+                "reason": {
+                  "type": "string",
+                  "enum": [
+                    "none"
+                  ]
+                },
+                "data": {
+                  "not": {
+                    "type": "null"
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "status": {
+                  "const": "partial"
+                },
+                "reason": {
+                  "type": "string",
+                  "enum": [
+                    "capped",
+                    "unstable",
+                    "missing_fields"
+                  ]
+                },
+                "data": {}
+              }
+            },
+            {
+              "properties": {
+                "status": {
+                  "const": "unavailable"
+                },
+                "reason": {
+                  "type": "string",
+                  "enum": [
+                    "denied",
+                    "unsupported"
+                  ]
+                },
+                "data": {
+                  "type": "null"
+                }
+              }
+            },
+            {
+              "properties": {
+                "status": {
+                  "const": "not_tested"
+                },
+                "reason": {
+                  "type": "string",
+                  "enum": [
+                    "skipped"
+                  ]
+                },
+                "data": {
+                  "type": "null"
+                }
+              }
+            },
+            {
+              "properties": {
+                "status": {
+                  "const": "failed"
+                },
+                "reason": {
+                  "type": "string",
+                  "enum": [
+                    "timeout",
+                    "read_error"
+                  ]
+                },
+                "data": {
+                  "type": "null"
+                }
+              }
+            }
+          ]
+        },
+        "sharing": {
+          "type": "object",
+          "properties": {
+            "scopeKey": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{16}$"
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "complete",
+                "partial",
+                "unavailable",
+                "not_tested",
+                "failed"
+              ]
+            },
+            "reason": {
+              "type": "string",
+              "enum": [
+                "none",
+                "capped",
+                "unstable",
+                "missing_fields",
+                "denied",
+                "unsupported",
+                "skipped",
+                "timeout",
+                "read_error"
+              ]
+            },
+            "data": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "maxItems": 5000,
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "key": {
+                        "type": "string",
+                        "pattern": "^[a-f0-9]{16}$"
+                      },
+                      "audience": {
+                        "type": "string",
+                        "enum": [
+                          "private",
+                          "restricted",
+                          "link"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "key",
+                      "audience"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "scopeKey",
+            "status",
+            "reason",
+            "data"
+          ],
+          "additionalProperties": false,
+          "oneOf": [
+            {
+              "properties": {
+                "status": {
+                  "const": "complete"
+                },
+                "reason": {
+                  "type": "string",
+                  "enum": [
+                    "none"
+                  ]
+                },
+                "data": {
+                  "not": {
+                    "type": "null"
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "status": {
+                  "const": "partial"
+                },
+                "reason": {
+                  "type": "string",
+                  "enum": [
+                    "capped",
+                    "unstable",
+                    "missing_fields"
+                  ]
+                },
+                "data": {}
+              }
+            },
+            {
+              "properties": {
+                "status": {
+                  "const": "unavailable"
+                },
+                "reason": {
+                  "type": "string",
+                  "enum": [
+                    "denied",
+                    "unsupported"
+                  ]
+                },
+                "data": {
+                  "type": "null"
+                }
+              }
+            },
+            {
+              "properties": {
+                "status": {
+                  "const": "not_tested"
+                },
+                "reason": {
+                  "type": "string",
+                  "enum": [
+                    "skipped"
+                  ]
+                },
+                "data": {
+                  "type": "null"
+                }
+              }
+            },
+            {
+              "properties": {
+                "status": {
+                  "const": "failed"
+                },
+                "reason": {
+                  "type": "string",
+                  "enum": [
+                    "timeout",
+                    "read_error"
+                  ]
+                },
+                "data": {
+                  "type": "null"
+                }
+              }
+            }
+          ]
+        },
+        "memory": {
+          "type": "object",
+          "properties": {
+            "scopeKey": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{16}$"
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "complete",
+                "partial",
+                "unavailable",
+                "not_tested",
+                "failed"
+              ]
+            },
+            "reason": {
+              "type": "string",
+              "enum": [
+                "none",
+                "capped",
+                "unstable",
+                "missing_fields",
+                "denied",
+                "unsupported",
+                "skipped",
+                "timeout",
+                "read_error"
+              ]
+            },
+            "data": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "files": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "bytes": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    }
+                  },
+                  "required": [
+                    "files",
+                    "bytes"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "scopeKey",
+            "status",
+            "reason",
+            "data"
+          ],
+          "additionalProperties": false,
+          "oneOf": [
+            {
+              "properties": {
+                "status": {
+                  "const": "complete"
+                },
+                "reason": {
+                  "type": "string",
+                  "enum": [
+                    "none"
+                  ]
+                },
+                "data": {
+                  "not": {
+                    "type": "null"
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "status": {
+                  "const": "partial"
+                },
+                "reason": {
+                  "type": "string",
+                  "enum": [
+                    "capped",
+                    "unstable",
+                    "missing_fields"
+                  ]
+                },
+                "data": {}
+              }
+            },
+            {
+              "properties": {
+                "status": {
+                  "const": "unavailable"
+                },
+                "reason": {
+                  "type": "string",
+                  "enum": [
+                    "denied",
+                    "unsupported"
+                  ]
+                },
+                "data": {
+                  "type": "null"
+                }
+              }
+            },
+            {
+              "properties": {
+                "status": {
+                  "const": "not_tested"
+                },
+                "reason": {
+                  "type": "string",
+                  "enum": [
+                    "skipped"
+                  ]
+                },
+                "data": {
+                  "type": "null"
+                }
+              }
+            },
+            {
+              "properties": {
+                "status": {
+                  "const": "failed"
+                },
+                "reason": {
+                  "type": "string",
+                  "enum": [
+                    "timeout",
+                    "read_error"
+                  ]
+                },
+                "data": {
+                  "type": "null"
+                }
+              }
+            }
+          ]
+        },
+        "runs": {
+          "type": "object",
+          "properties": {
+            "scopeKey": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{16}$"
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "complete",
+                "partial",
+                "unavailable",
+                "not_tested",
+                "failed"
+              ]
+            },
+            "reason": {
+              "type": "string",
+              "enum": [
+                "none",
+                "capped",
+                "unstable",
+                "missing_fields",
+                "denied",
+                "unsupported",
+                "skipped",
+                "timeout",
+                "read_error"
+              ]
+            },
+            "data": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "from": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+                    },
+                    "to": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+                    },
+                    "records": {
+                      "type": "array",
+                      "maxItems": 5000,
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "key": {
+                            "type": "string",
+                            "pattern": "^[a-f0-9]{16}$"
+                          },
+                          "scheduleKey": {
+                            "type": "string",
+                            "pattern": "^[a-f0-9]{16}$"
+                          },
+                          "startedAt": {
+                            "type": "string",
+                            "format": "date-time",
+                            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+                          },
+                          "technical": {
+                            "type": "string",
+                            "enum": [
+                              "succeeded",
+                              "failed",
+                              "pending",
+                              "unknown"
+                            ]
+                          },
+                          "check": {
+                            "type": "string",
+                            "enum": [
+                              "completed",
+                              "no_action",
+                              "blocked",
+                              "unknown"
+                            ]
+                          },
+                          "delivery": {
+                            "type": "string",
+                            "enum": [
+                              "confirmed",
+                              "sent",
+                              "failed",
+                              "not_required",
+                              "unknown"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "key",
+                          "scheduleKey",
+                          "startedAt",
+                          "technical",
+                          "check",
+                          "delivery"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "from",
+                    "to",
+                    "records"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "scopeKey",
+            "status",
+            "reason",
+            "data"
+          ],
+          "additionalProperties": false,
+          "oneOf": [
+            {
+              "properties": {
+                "status": {
+                  "const": "complete"
+                },
+                "reason": {
+                  "type": "string",
+                  "enum": [
+                    "none"
+                  ]
+                },
+                "data": {
+                  "not": {
+                    "type": "null"
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "status": {
+                  "const": "partial"
+                },
+                "reason": {
+                  "type": "string",
+                  "enum": [
+                    "capped",
+                    "unstable",
+                    "missing_fields"
+                  ]
+                },
+                "data": {}
+              }
+            },
+            {
+              "properties": {
+                "status": {
+                  "const": "unavailable"
+                },
+                "reason": {
+                  "type": "string",
+                  "enum": [
+                    "denied",
+                    "unsupported"
+                  ]
+                },
+                "data": {
+                  "type": "null"
+                }
+              }
+            },
+            {
+              "properties": {
+                "status": {
+                  "const": "not_tested"
+                },
+                "reason": {
+                  "type": "string",
+                  "enum": [
+                    "skipped"
+                  ]
+                },
+                "data": {
+                  "type": "null"
+                }
+              }
+            },
+            {
+              "properties": {
+                "status": {
+                  "const": "failed"
+                },
+                "reason": {
+                  "type": "string",
+                  "enum": [
+                    "timeout",
+                    "read_error"
+                  ]
+                },
+                "data": {
+                  "type": "null"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "required": [
+        "schedules",
+        "grants",
+        "sharing",
+        "memory",
+        "runs"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "rulesVersion",
+    "platform",
+    "profileKey",
+    "scanId",
+    "capturedAt",
+    "domains"
+  ],
+  "additionalProperties": false
+}

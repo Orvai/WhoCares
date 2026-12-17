@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'unsafe-inline'; connect-src 'none'; img-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AI Doctor · אפשר לבדוק שוב את השיתוף</title><style>:root {
+  color-scheme: light;
+  --ink: #142b30;
+  --secondary: #52646b;
+  --teal: #00665c;
+  --line: #dce5e4;
+  --soft: #f3f7f6;
+  --amber: #854601;
+  --yellow: #fff5e3;
+  --mint: #e2f5ee;
+  --radius: 18px;
+  font: 100%/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  color: var(--ink);
+  background: #f5f8f7;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+* { box-sizing: border-box }
+body,h1,h2,h3,h4,p,dl,dd,ul,blockquote { margin: 0 }
+[hidden] { display: none !important }
+:focus-visible { outline: 3px solid #096fb4; outline-offset: 3px; border-radius: 4px }
+:target, :focus { scroll-margin-block: 1.5rem }
+a { color: var(--teal); text-decoration: none }
+a:hover { text-decoration: underline; text-underline-offset: .22em }
+button, textarea, input { color: inherit; font: inherit }
+button, summary, label.choose, input { cursor: pointer }
+h1,h2,h3,h4 { line-height: 1.24; font-weight: 680; text-wrap: pretty; letter-spacing: -.015em }
+h1 { font-size: clamp(1.65rem, 3.5vw, 2.25rem); letter-spacing: -.028em }
+h2 { font-size: 1.26rem }
+h3 { font-size: 1.125rem }
+h4 { font-size: 1.05rem }
+strong { font-weight: 640 }
+small,.hint { font-size: .9rem; color: var(--secondary) }
+small { display: block }
+.i { width: 1.2em; height: 1.2em; flex: none; vertical-align: middle }
+:dir(rtl) .arrow { transform: scaleX(-1) }
+:lang(he) { letter-spacing: normal }
+.wrap { width: min(1120px, 100% - 2rem); margin-inline: auto }
+.sr,.skip:not(:focus) { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden }
+.skip:focus { position: absolute; inset: .6rem auto auto 1rem; padding: 1rem; background: white; z-index: 1 }
+header { background: white; border-block-end: 1px solid var(--line) }
+.bar, nav, nav a, .brand, .demo, .dateline, .jump, .cardTitle, .notice, .actions, .records h3, summary, .mobileCoverage, .choose, button, .filterBar, footer {
+  display: flex;
+  align-items: center;
+}
+.bar { flex-wrap: wrap; justify-content: space-between; padding-block-start: .85rem; gap: .55rem }
+.brand { gap: .62rem; font-size: 1.35rem; letter-spacing: -.045em; font-weight: 740 }
+.mark { display: grid; place-items: center; width: 2.15rem; aspect-ratio: 1; background: var(--teal); color: white; border-radius: 29% }
+.logo { stroke-width: 2.35 }
+.demo { font-size: .8rem; font-weight: 600; color: var(--teal); gap: .4rem; border-radius: 2rem; background: #e8f5f0; padding: .38rem .72rem }
+nav { width: 100%; order: 1; justify-content: space-between; gap: .4rem }
+nav a {
+  font-size: .82rem; gap: .5rem; min-height: 3rem; text-align: center; font-weight: 570;
+  color: var(--secondary); border-block-end: 3px solid transparent; padding-block-start: 3px;
+}
+nav .i { display: none }
+body:not(:has(.section:target, .records:target)) nav a:first-child,
+body:has(#tasks:target) nav a:nth-child(2),
+body:has(#access:target,.records:target) nav a:last-child { color: var(--teal); border-color: currentColor }
+.intro { padding-block: 1.6rem 1rem }
+.dateline { gap: .48rem; color: var(--secondary); font-size: .85rem; margin-block-end: .5rem; flex-wrap: wrap }
+.dateline .i { width: 1.1em }
+.host { font-weight: 650; color: var(--ink) }
+.divider { width: 1px; height: 1em; background: #b7c8c6; margin-inline: .2rem }
+.lead { font-size: 1.05rem; margin-block-start: .36rem; color: var(--secondary) }
+.layout, aside, .primary { display: grid; gap: 1rem; align-items: start; grid-template-columns: minmax(0, 1fr) }
+.notices:empty { display: none }
+.mobileCoverage { gap: .5rem; min-height: 44px; font-size: .9rem; font-weight: 600 }
+.notice {
+  gap: .65rem; padding: .8rem 1rem; background: var(--mint); color: #15574f;
+  border: 1px solid #bee0d8; border-radius: 12px; font-size: .95rem; line-height: 1.45;
+}
+.notice + .notice { margin-block-start: .5rem }
+.notice.warning { background: var(--yellow); border-color: #efdbb3; color: #794409 }
+.notice span { text-wrap: pretty }
+.notice .i { width: 1.28rem; height: 1.28rem }
+.panel { background: white; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem }
+.cards { padding: 0 }
+.change { padding: 1.2rem 1rem .95rem }
+.change + .change, .cards > details { border-block-start: 1px solid var(--line) }
+.cards > details > summary { padding: 1rem }
+.cardTitle { gap: .85rem; margin-block-end: 1rem }
+.eyebrow { color: var(--teal); font-size: .76rem; font-weight: 660; letter-spacing: .075em; text-transform: uppercase; margin-block-end: .18rem }
+.tile { width: 2.65rem; height: 2.65rem; display: grid; place-items: center; flex: none; background: var(--mint); border-radius: 13px; color: var(--teal) }
+.tile .i { width: 1.48rem; height: 1.48rem }
+.schedules .tile { background: #edeeff; color: #4a4b9b }
+.schedules .eyebrow { color: #535694 }
+.pair { border-radius: 12px; background: var(--soft); padding: .75rem 1rem; display: grid; gap: .65rem }
+.pair .arrow { display: none; color: #58716c }
+.pair small { font-size: .82rem; margin-block-end: .1rem }
+.pair > div:last-child strong { color: #005e55 }
+.effect { margin-block: .85rem .35rem; color: #354a50; text-wrap: pretty }
+.actions { justify-content: space-between; gap: 0 .75rem; flex-wrap: wrap; align-items: start }
+summary,.jump { width: fit-content; min-height: 44px; font-weight: 620; font-size: .92rem; gap: .44rem }
+summary { color: var(--secondary); list-style: none }
+summary::-webkit-details-marker { display:none }
+summary:hover { color: var(--teal) }
+summary .i, .jump .i { width: 1.08rem; height: 1.08rem }
+details[open] > summary .i { transform: rotate(180deg) }
+.actions details[open] { width: 100% }
+details p { font-size: .92rem; margin-block: .5rem; color: var(--secondary) }
+blockquote { border-inline-start: 3px solid var(--teal); padding: .55rem .8rem; background: var(--soft); user-select: all }
+aside h2 { font-size: 1.14rem }
+aside .panel { padding-block-end: .8rem }
+.coverCount,.sampling { font-size: .91rem; margin-block-start: .3rem; color: var(--secondary) }
+.segments { display: flex; gap: .35rem; margin-block: 1rem 1.2rem }
+.segments span { height: .4rem; background: #d0dad9; flex: 1; border-radius: .4rem }
+.segments .done { background: #0a8675 }
+.segments :is(.partial,.unavailable,.failed) { background: #c78224 }
+.areas { display: grid; gap: .9rem; padding: 0; list-style: none; margin-block-end: 1.2rem }
+.areas li { display: flex; align-items: center; gap: .75rem; line-height: 1.4 }
+.areas small { font-size: .85rem }
+.status { width: 1.38rem; height: 1.38rem; display: grid; place-items: center; border-radius: 50%; color: var(--amber); flex:none }
+.status.complete { color: var(--teal); background: var(--mint) }
+.status .check { width: .95rem; height: .95rem; stroke-width: 2.8 }
+.coverage details { border-block-start: 1px solid var(--line); padding-block-start: .45rem }
+.coverage summary { color: var(--teal); justify-content: space-between; width: 100% }
+.activity > div { margin-block-start: 1.1rem; border-block-start: 1px solid var(--line); padding-block-start: 1rem }
+.trace { display: grid; gap: .54rem; max-width: 28rem; margin-block: .88rem .35rem; font-size: .93rem }
+.trace > div { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0 .4rem }
+.trace dt { color: var(--secondary) }
+.trace dd { font-weight: 590 }
+.trace div:last-child dd,.caution { color: var(--amber) }
+.currentBlock { display: flex; align-items: flex-start; gap: .9rem; margin-block-start: 1.4rem }
+.currentBlock + .currentBlock { padding-block-start: 1.4rem; border-block-start: 1px solid var(--line) }
+.currentBlock p:not(.hint) { color: var(--secondary); font-size: .95rem; margin-block: .25rem .55rem }
+.overview strong { display: block; margin-block-start: .22rem }
+.overview p, .sectionBody p { margin-block: .8rem }
+.section { margin-block-start: 2.5rem }
+.section h2 { font-size: 1.6rem }
+.sub { margin-block: .34rem 1rem; color: var(--secondary) }
+.sectionBody > :first-child { margin-block-start: 0 }
+.task,.records + .records { border-block-start: 1px solid var(--line); padding-block-start: 1rem }
+.task { display: grid; gap: .75rem; margin-block: 1rem }
+.traceBox { background: var(--soft); border-radius: .75rem; padding: 1rem }
+.traceBox > p:first-child { margin-block-start: 0 }
+.traceBox > p:last-child { margin-block-end: 0 }
+.traceBox .trace { max-width: none }
+.records h3 { gap: .48rem }
+.records .i { color: var(--teal) }
+.records small { margin-block-start: .45rem }
+.records { display: flex; flex-direction: column }
+.records .hint { margin-block-start: 0 }
+.records details { margin-block-start: auto }
+.sectionBody details { border-block-start: 1px solid var(--line); padding-block: .4rem }
+.sectionBody h3 { margin-block-start: .5rem }
+.log { display: flex; gap: .5rem; justify-content: space-between; flex-wrap: wrap }
+footer { justify-content: space-between; gap: .6rem; padding-block: 1.4rem; flex-wrap: wrap; font-size: .9rem; color: var(--secondary) }
+.filterBar { flex-wrap: wrap; gap: .75rem; justify-content: space-between }
+#results { font-size: .9rem; color: var(--secondary) }
+#filters { display: flex; flex-wrap: wrap; gap: .35rem }
+button { min-height: 44px; padding: .4rem .82rem; border-radius: 10px; background: white; border: 1px solid #788d8c; font-weight: 600; font-size: .9rem; gap: .5rem }
+button[aria-pressed=true], #copy { background: var(--teal); color: white; border-color: var(--teal) }
+button:hover:not(:disabled) { box-shadow: inset 0 0 0 2px #71b8a9 }
+button:disabled { opacity: .6; cursor: default }
+.choose { gap: .6rem; font-size: .95rem; min-height: 44px }
+input { accent-color: var(--teal); width: 1.15rem; height: 1.15rem; margin: 0 }
+.builder p { margin-block: .5rem; color: var(--secondary); font-size: .94rem }
+textarea { width: 100%; padding: .62rem; border: 1px solid #718787; border-radius: .6rem; resize: vertical; font-size: 1rem }
+#copy { margin-block: .5rem; justify-content: center; width: 100% }
+#fallback { max-width: 38rem; margin: 3rem auto; padding: 1rem }
+@media (min-width: 34em) {
+  nav .i { display: block }
+  .wrap { width: min(1120px, 100% - 3rem) }
+  .panel:not(.cards) { padding: 1.5rem }
+  .change { padding: 1.55rem 1.7rem 1.1rem }
+  .pair { grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1.3rem; padding: .83rem 1.2rem }
+  .pair .arrow { display: block }
+  .pair strong { font-size: 1.07rem }
+  .cardTitle { gap: 1rem }
+  .tile { width: 3rem; height: 3rem }
+  .activity.panel, .coverage.panel { padding-block-end: .7rem }
+}
+@media (min-width: 56em) {
+  .bar { flex-wrap: nowrap; gap: clamp(1rem, 5vw, 5rem); padding-block-start: 0 }
+  nav { flex: 1; justify-content: start; order: 0; gap: 2.1rem }
+  nav a { min-height: 4.5rem; font-size: .96rem }
+  .intro { padding-block: 2.35rem 1.65rem; position: relative; display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: .75rem }
+  .dateline { grid-area: 1/2; margin-block: 0; font-size: .92rem }
+  .lead { grid-column: 1/-1; font-size: 1.12rem }
+  .layout { grid-template-columns: minmax(0, 2.08fr) minmax(18rem, 1fr); gap: 1.5rem }
+  .primary, aside { gap: 1.25rem }
+  .mobileCoverage, .notices:not(:has(.notice)) { display: none }
+  .change h2 { font-size: 1.36rem }
+  .task { grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); gap: 2rem }
+  .accessGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem }
+  .records + .records { border-block-start: 0; border-inline-start: 1px solid var(--line); padding: 0; padding-inline-start: 1.5rem }
+}
+@media print {
+  :root { background: white; font-size: 10pt }
+  header nav, .jump, .skip, .choose, .builder, .filterBar, .mobileCoverage { display: none }
+  .panel, .change, .task, .section h2 { break-inside: avoid }
+  .cards, .sectionBody { break-inside: auto }
+  .wrap { width: 100% }
+  .layout { display: block }
+  .panel { margin-block-end: 1rem }
+  details::details-content { content-visibility: visible }
+}
+</style></head>
+<body><a href="#review" class="skip">דילוג לסקירה</a>
+<header><div class="wrap bar"><div dir="ltr" class="brand"><span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="i logo"><path d="M2 12h5l3-8 4 16 3-8h5"></path></svg></span>AI Doctor</div><nav aria-label="דוח"><a href="#review"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="i review"><path d="M4 8V5a1 1 0 0 1 1-1h3m8 0h3a1 1 0 0 1 1 1v3M4 16v3a1 1 0 0 0 1 1h3m8 0h3a1 1 0 0 0 1-1v-3M4 12h5l2-4 3 8 2-4h4"></path></svg>סקירה</a><a href="#tasks"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="i schedules"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l3 2"></path></svg>משימות רקע</a><a href="#access"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="i grants"><path d="M12 2 4 5v6c0 5 4 9 8 11 4-2 8-6 8-11V5zM9 12l2 2 4-4"></path></svg>מידע והרשאות</a></nav><span class="demo"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="i lock"><path d="M7 10V7a5 5 0 0 1 10 0v3M6 10h12q2 0 2 2v7q0 2-2 2H6q-2 0-2-2v-7q0-2 2-2M12 14v3"></path></svg>הדגמה מקומית</span></div></header>
+<main id="review" tabindex="-1" class="wrap"><div class="intro"><div class="dateline"><bdi class="host">Muse</bdi><span class="divider"></span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="i date"><path d="M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2M7 3v4m10-4v4M3 10h18"></path></svg><time datetime="2026-03-04T09:00:00Z">4 במרץ 2026 · <bdi dir="ltr">09:00 UTC</bdi></time></div><h1>אפשר לבדוק שוב את השיתוף</h1><p class="lead">לא נמצאו שינויים בתחומים שהושוו.</p></div><div class="layout"><div class="primary"><div class="notices"><a href="#coverage" class="mobileCoverage">השווינו 4 מתוך 4 תחומים<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="i down"><path d="M6 9l6 6 6-6"></path></svg></a><p class="notice"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="i info"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 11v5m0-9v.5"></path></svg><span>הקהל זהה לזה שנצפה ב־2 במרץ. לא הצלחנו לבדוק את השיתוף ב־3 במרץ.</span></p></div><div id="changes"><div class="panel overview"><h2>הגדרות נוכחיות</h2><div><div class="currentBlock"><span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="i grants"><path d="M12 2 4 5v6c0 5 4 9 8 11 4-2 8-6 8-11V5zM9 12l2 2 4-4"></path></svg></span><div><h3>הרשאות</h3><div><p>הרשאות קבועות · 1</p><strong>שליחת דואר · הרשאה קבועה</strong><p class="hint">כדאי לבדוק את מגבלות ההרשאה. השימוש בפועל לא ידוע.</p></div><a href="#access" class="jump">בדיקת מידע והרשאות<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="i arrow"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg></a></div></div><div class="currentBlock schedules"><span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="i schedules"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l3 2"></path></svg></span><div><h3>משימות אישיות</h3><div><p>פעילות · 0   /   מושהות · 1</p><strong>תקציר הבוקר · מושהה</strong><p class="hint">כדאי להשוות את ההרצה האחרונה שנצפתה להתראה שציפית לקבל.</p></div><a href="#tasks" class="jump">בדיקת משימה<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="i arrow"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg></a></div></div></div></div></div></div><aside><section id="coverage" class="panel coverage"><h2>כיסוי הסריקה</h2><p class="coverCount">השווינו 4 מתוך 4 תחומים</p><div aria-hidden="true" class="segments"><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span></div><ul class="areas"><li><span class="status complete"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="i check"><path d="M5 12l5 5L19 7"></path></svg></span><div><strong>משימות רקע</strong><small>השוואה מול 3 במרץ</small></div></li><li><span class="status complete"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="i check"><path d="M5 12l5 5L19 7"></path></svg></span><div><strong>הרשאות</strong><small>השוואה מול 3 במרץ</small></div></li><li><span class="status complete"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="i check"><path d="M5 12l5 5L19 7"></path></svg></span><div><strong>שיתוף</strong><small>השוואה מול 2 במרץ</small></div></li><li><span class="status complete"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="i check"><path d="M5 12l5 5L19 7"></path></svg></span><div><strong>זיכרון</strong><small>השוואה מול 3 במרץ</small></div></li></ul><details><summary>מה בדקנו ואיך<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="i down"><path d="M6 9l6 6 6-6"></path></svg></summary><p>משווים רשימות וסיכומים מלאים באותו היקף בלבד. הרצות נבדקות בנפרד.</p><p>משימות רקע · מלא · השוואה מול 3 במרץ 2026 · 09:00 UTC</p><p>הרשאות · מלא · השוואה מול 3 במרץ 2026 · 09:00 UTC</p><p>שיתוף · מלא · השוואה מול 2 במרץ 2026 · 09:00 UTC</p><p>זיכרון · מלא · השוואה מול 3 במרץ 2026 · 09:00 UTC</p><p>בדיקה נוכחית · <time datetime="2026-03-04T09:00:00Z">4 במרץ 2026 · <bdi dir="ltr">09:00 UTC</bdi></time></p></details></section><section class="panel activity"><h2>הרצה אחרונה שנצפתה</h2><p class="sampling">מדגם חלקי · הגענו למגבלת הרשומות</p><div><strong>תקציר הבוקר</strong><small><time datetime="2026-03-02T08:00:00Z">2 במרץ 2026 · <bdi dir="ltr">08:00 UTC</bdi></time></small><dl class="trace"><div><dt>הרצה</dt><dd>הסתיימה בהצלחה</dd></div><div><dt>בדיקת המקור</dt><dd>הושלמה</dd></div><div><dt>מסירה</dt><dd>אין אישור מסירה</dd></div></dl></div><a href="#tasks" class="jump">פרטי ההרצה<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="i arrow"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg></a></section></aside></div><section id="tasks" class="section"><h2>משימות רקע</h2><p class="sub">השוואה מול 3 במרץ 2026 · 09:00 UTC</p><div class="panel sectionBody"><div class="log"><strong>יומן הרצות · מדגם חלקי · הגענו למגבלת הרשומות</strong><small><time datetime="2026-03-01T09:00:00Z">1 במרץ 2026 · <bdi dir="ltr">09:00 UTC</bdi></time> – <time datetime="2026-03-02T09:00:00Z">2 במרץ 2026 · <bdi dir="ltr">09:00 UTC</bdi></time></small></div><div><p>משימות מושהות · 1</p><div><h3>אישי · 1</h3><div class="task"><div><h4>תקציר הבוקר</h4><p>מושהה · מדי יום</p><p class="hint">ההשהיה נצפתה לאחר ההרצה. כדאי לבדוק את המועד בהיסטוריית המשימה.</p></div><div class="traceBox"><p class="hint">הרצה אחרונה שנצפתה במדגם · <time datetime="2026-03-02T08:00:00Z">2 במרץ 2026 · <bdi dir="ltr">08:00 UTC</bdi></time></p><dl class="trace"><div><dt>הרצה</dt><dd>הסתיימה בהצלחה</dd></div><div><dt>בדיקת המקור</dt><dd>הושלמה</dd></div><div><dt>מסירה</dt><dd>אין אישור מסירה</dd></div></dl><p class="hint">אין לנו אישור שהתוצאה נמסרה.</p></div></div></div><details><summary>מערכת · 1<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="i down"><path d="M6 9l6 6 6-6"></path></svg></summary><div class="task"><div><h4>משימה 1</h4><p>פעיל · מדי שעה</p></div><p>לא נצפתה הרצה מקושרת במדגם הזה.</p></div></details><details><summary>בעלות לא ידועה · 0<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="i down"><path d="M6 9l6 6 6-6"></path></svg></summary><p>לא נצפו פריטים בקבוצה הזאת.</p></details></div><p class="hint">כדאי לבדוק בנפרד את התזמון ואת היסטוריית ההתראות. היעדר התראה אינו מוכיח שהוחמצה הרצה.</p><details><summary>נוסח להעתקה<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="i down"><path d="M6 9l6 6 6-6"></path></svg></summary><blockquote>הצג את הגדרות המשימות בלי לשנות אותן.</blockquote></details></div></section><section id="access" class="section"><h2>מידע והרשאות</h2><p class="sub">מה העוזר יכול לעשות בלי לבקש אישור?</p><div class="panel sectionBody accessGrid"><div id="grants" class="records"><h3><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="i grants"><path d="M12 2 4 5v6c0 5 4 9 8 11 4-2 8-6 8-11V5zM9 12l2 2 4-4"></path></svg>הרשאות</h3><small>השוואה מול 3 במרץ 2026 · 09:00 UTC</small><p><strong>שליחת דואר</strong> · הרשאה קבועה</p><p class="hint">כדאי לבדוק את מגבלות האישור בהגדרות ההרשאה. השימוש בפועל, החריגים והמטרה אינם ידועים.</p><details><summary>נוסח להעתקה<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="i down"><path d="M6 9l6 6 6-6"></path></svg></summary><blockquote>הצג את ההרשאות הנוכחיות בלי לשנות אותן.</blockquote></details></div><div id="sharing" class="records"><h3><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="i sharing"><path d="M9 11l6-4m-6 6 6 4m-6-5a3 3 0 1 1-6 0 3 3 0 1 1 6 0m12-7a3 3 0 1 1-6 0 3 3 0 1 1 6 0m0 14a3 3 0 1 1-6 0 3 3 0 1 1 6 0"></path></svg>שיתוף</h3><small>השוואה מול 2 במרץ 2026 · 09:00 UTC</small><p><strong>הדוח המשותף</strong> · קהל מוגבל</p><p class="hint">כדאי לבדוק למי יש גישה לפריט. לא ידוע מי צפה בו בפועל.</p><details><summary>נוסח להעתקה<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="i down"><path d="M6 9l6 6 6-6"></path></svg></summary><blockquote>הצג את הגדרות השיתוף בלי לשנות אותן.</blockquote></details></div><div id="memory" class="records"><h3><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="i memory"><path d="M4 6a8 3 0 1 1 16 0 8 3 0 1 1-16 0m0 0v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0"></path></svg>זיכרון</h3><small>השוואה מול 3 במרץ 2026 · 09:00 UTC</small><p><strong>32 קבצים · 196,608 בתים</strong></p><p class="hint">כדאי לבדוק פריטים שנשמרו בהגדרות הזיכרון. התוכן ומשך השמירה אינם ידועים.</p><details><summary>נוסח להעתקה<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="i down"><path d="M6 9l6 6 6-6"></path></svg></summary><blockquote>הצג רק את נפח האחסון של הזיכרון בלי לשנות דבר.</blockquote></details></div></div></section></main>
+<footer class="wrap"><span>נתוני הדגמה בלבד. אין חיבור לחשבון ולא נשמרת היסטוריית השוואות.</span><a href="#review" class="jump">חזרה לסקירה<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="i up"><path d="M12 20V4m-6 6 6-6 6 6"></path></svg></a></footer></body></html>

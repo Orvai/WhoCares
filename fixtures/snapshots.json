@@ -1,0 +1,2250 @@
+{
+  "base": {
+    "schemaVersion": 1,
+    "rulesVersion": 1,
+    "platform": "muse",
+    "profileKey": "0000000000000001",
+    "scanId": "0000000000000064",
+    "capturedAt": "2026-03-02T09:00:00Z",
+    "domains": {
+      "schedules": {
+        "scopeKey": "000000000000000b",
+        "status": "complete",
+        "reason": "none",
+        "data": [
+          {
+            "key": "0000000000000015",
+            "state": "enabled",
+            "owner": "personal",
+            "cadence": "daily"
+          },
+          {
+            "key": "0000000000000016",
+            "state": "enabled",
+            "owner": "system",
+            "cadence": "hourly"
+          }
+        ]
+      },
+      "grants": {
+        "scopeKey": "000000000000000c",
+        "status": "complete",
+        "reason": "none",
+        "data": [
+          {
+            "key": "000000000000001f",
+            "operation": "send",
+            "approval": "ask_each"
+          }
+        ]
+      },
+      "sharing": {
+        "scopeKey": "000000000000000d",
+        "status": "complete",
+        "reason": "none",
+        "data": [
+          {
+            "key": "0000000000000029",
+            "audience": "restricted"
+          }
+        ]
+      },
+      "memory": {
+        "scopeKey": "000000000000000e",
+        "status": "complete",
+        "reason": "none",
+        "data": {
+          "files": 32,
+          "bytes": 196608
+        }
+      },
+      "runs": {
+        "scopeKey": "000000000000000f",
+        "status": "partial",
+        "reason": "capped",
+        "data": {
+          "from": "2026-03-01T09:00:00Z",
+          "to": "2026-03-02T09:00:00Z",
+          "records": [
+            {
+              "key": "0000000000000033",
+              "scheduleKey": "0000000000000015",
+              "startedAt": "2026-03-02T08:00:00Z",
+              "technical": "succeeded",
+              "check": "completed",
+              "delivery": "unknown"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "changed": {
+    "schemaVersion": 1,
+    "rulesVersion": 1,
+    "platform": "muse",
+    "profileKey": "0000000000000001",
+    "scanId": "0000000000000065",
+    "capturedAt": "2026-03-03T09:00:00Z",
+    "domains": {
+      "schedules": {
+        "scopeKey": "000000000000000b",
+        "status": "complete",
+        "reason": "none",
+        "data": [
+          {
+            "key": "0000000000000015",
+            "state": "paused",
+            "owner": "personal",
+            "cadence": "daily"
+          },
+          {
+            "key": "0000000000000016",
+            "state": "enabled",
+            "owner": "system",
+            "cadence": "hourly"
+          }
+        ]
+      },
+      "grants": {
+        "scopeKey": "000000000000000c",
+        "status": "complete",
+        "reason": "none",
+        "data": [
+          {
+            "key": "000000000000001f",
+            "operation": "send",
+            "approval": "persistent"
+          }
+        ]
+      },
+      "sharing": {
+        "scopeKey": "000000000000000d",
+        "status": "unavailable",
+        "reason": "denied",
+        "data": null
+      },
+      "memory": {
+        "scopeKey": "000000000000000e",
+        "status": "complete",
+        "reason": "none",
+        "data": {
+          "files": 32,
+          "bytes": 196608
+        }
+      },
+      "runs": {
+        "scopeKey": "000000000000000f",
+        "status": "partial",
+        "reason": "capped",
+        "data": {
+          "from": "2026-03-01T09:00:00Z",
+          "to": "2026-03-02T09:00:00Z",
+          "records": [
+            {
+              "key": "0000000000000033",
+              "scheduleKey": "0000000000000015",
+              "startedAt": "2026-03-02T08:00:00Z",
+              "technical": "succeeded",
+              "check": "completed",
+              "delivery": "unknown"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "restored": {
+    "schemaVersion": 1,
+    "rulesVersion": 1,
+    "platform": "muse",
+    "profileKey": "0000000000000001",
+    "scanId": "0000000000000066",
+    "capturedAt": "2026-03-04T09:00:00Z",
+    "domains": {
+      "schedules": {
+        "scopeKey": "000000000000000b",
+        "status": "complete",
+        "reason": "none",
+        "data": [
+          {
+            "key": "0000000000000015",
+            "state": "paused",
+            "owner": "personal",
+            "cadence": "daily"
+          },
+          {
+            "key": "0000000000000016",
+            "state": "enabled",
+            "owner": "system",
+            "cadence": "hourly"
+          }
+        ]
+      },
+      "grants": {
+        "scopeKey": "000000000000000c",
+        "status": "complete",
+        "reason": "none",
+        "data": [
+          {
+            "key": "000000000000001f",
+            "operation": "send",
+            "approval": "persistent"
+          }
+        ]
+      },
+      "sharing": {
+        "scopeKey": "000000000000000d",
+        "status": "complete",
+        "reason": "none",
+        "data": [
+          {
+            "key": "0000000000000029",
+            "audience": "restricted"
+          }
+        ]
+      },
+      "memory": {
+        "scopeKey": "000000000000000e",
+        "status": "complete",
+        "reason": "none",
+        "data": {
+          "files": 32,
+          "bytes": 196608
+        }
+      },
+      "runs": {
+        "scopeKey": "000000000000000f",
+        "status": "partial",
+        "reason": "capped",
+        "data": {
+          "from": "2026-03-01T09:00:00Z",
+          "to": "2026-03-02T09:00:00Z",
+          "records": [
+            {
+              "key": "0000000000000033",
+              "scheduleKey": "0000000000000015",
+              "startedAt": "2026-03-02T08:00:00Z",
+              "technical": "succeeded",
+              "check": "completed",
+              "delivery": "unknown"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "reordered": {
+    "schemaVersion": 1,
+    "rulesVersion": 1,
+    "platform": "muse",
+    "profileKey": "0000000000000001",
+    "scanId": "0000000000000067",
+    "capturedAt": "2026-03-03T09:00:00Z",
+    "domains": {
+      "schedules": {
+        "scopeKey": "000000000000000b",
+        "status": "complete",
+        "reason": "none",
+        "data": [
+          {
+            "key": "0000000000000016",
+            "state": "enabled",
+            "owner": "system",
+            "cadence": "hourly"
+          },
+          {
+            "key": "0000000000000015",
+            "state": "enabled",
+            "owner": "personal",
+            "cadence": "daily"
+          }
+        ]
+      },
+      "grants": {
+        "scopeKey": "000000000000000c",
+        "status": "complete",
+        "reason": "none",
+        "data": [
+          {
+            "key": "000000000000001f",
+            "operation": "send",
+            "approval": "ask_each"
+          }
+        ]
+      },
+      "sharing": {
+        "scopeKey": "000000000000000d",
+        "status": "complete",
+        "reason": "none",
+        "data": [
+          {
+            "key": "0000000000000029",
+            "audience": "restricted"
+          }
+        ]
+      },
+      "memory": {
+        "scopeKey": "000000000000000e",
+        "status": "complete",
+        "reason": "none",
+        "data": {
+          "files": 32,
+          "bytes": 196608
+        }
+      },
+      "runs": {
+        "scopeKey": "000000000000000f",
+        "status": "partial",
+        "reason": "capped",
+        "data": {
+          "from": "2026-03-01T09:00:00Z",
+          "to": "2026-03-02T09:00:00Z",
+          "records": [
+            {
+              "key": "0000000000000033",
+              "scheduleKey": "0000000000000015",
+              "startedAt": "2026-03-02T08:00:00Z",
+              "technical": "succeeded",
+              "check": "completed",
+              "delivery": "unknown"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "restricted": {
+    "schemaVersion": 1,
+    "rulesVersion": 1,
+    "platform": "muse",
+    "profileKey": "0000000000000001",
+    "scanId": "0000000000000068",
+    "capturedAt": "2026-03-03T09:00:00Z",
+    "domains": {
+      "schedules": {
+        "scopeKey": "000000000000000b",
+        "status": "complete",
+        "reason": "none",
+        "data": [
+          {
+            "key": "0000000000000015",
+            "state": "enabled",
+            "owner": "personal",
+            "cadence": "daily"
+          },
+          {
+            "key": "0000000000000016",
+            "state": "enabled",
+            "owner": "system",
+            "cadence": "hourly"
+          }
+        ]
+      },
+      "grants": {
+        "scopeKey": "000000000000000c",
+        "status": "complete",
+        "reason": "none",
+        "data": [
+          {
+            "key": "000000000000001f",
+            "operation": "send",
+            "approval": "ask_each"
+          }
+        ]
+      },
+      "sharing": {
+        "scopeKey": "000000000000000d",
+        "status": "unavailable",
+        "reason": "denied",
+        "data": null
+      },
+      "memory": {
+        "scopeKey": "000000000000000e",
+        "status": "complete",
+        "reason": "none",
+        "data": {
+          "files": 32,
+          "bytes": 196608
+        }
+      },
+      "runs": {
+        "scopeKey": "000000000000000f",
+        "status": "partial",
+        "reason": "capped",
+        "data": {
+          "from": "2026-03-01T09:00:00Z",
+          "to": "2026-03-02T09:00:00Z",
+          "records": [
+            {
+              "key": "0000000000000033",
+              "scheduleKey": "0000000000000015",
+              "startedAt": "2026-03-02T08:00:00Z",
+              "technical": "succeeded",
+              "check": "completed",
+              "delivery": "unknown"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "truncated": {
+    "schemaVersion": 1,
+    "rulesVersion": 1,
+    "platform": "muse",
+    "profileKey": "0000000000000001",
+    "scanId": "0000000000000069",
+    "capturedAt": "2026-03-03T09:00:00Z",
+    "domains": {
+      "schedules": {
+        "scopeKey": "000000000000000b",
+        "status": "partial",
+        "reason": "capped",
+        "data": [
+          {
+            "key": "0000000000000016",
+            "state": "enabled",
+            "owner": "system",
+            "cadence": "hourly"
+          }
+        ]
+      },
+      "grants": {
+        "scopeKey": "000000000000000c",
+        "status": "complete",
+        "reason": "none",
+        "data": [
+          {
+            "key": "000000000000001f",
+            "operation": "send",
+            "approval": "ask_each"
+          }
+        ]
+      },
+      "sharing": {
+        "scopeKey": "000000000000000d",
+        "status": "complete",
+        "reason": "none",
+        "data": [
+          {
+            "key": "0000000000000029",
+            "audience": "restricted"
+          }
+        ]
+      },
+      "memory": {
+        "scopeKey": "000000000000000e",
+        "status": "complete",
+        "reason": "none",
+        "data": {
+          "files": 32,
+          "bytes": 196608
+        }
+      },
+      "runs": {
+        "scopeKey": "000000000000000f",
+        "status": "partial",
+        "reason": "capped",
+        "data": {
+          "from": "2026-03-01T09:00:00Z",
+          "to": "2026-03-02T09:00:00Z",
+          "records": [
+            {
+              "key": "0000000000000033",
+              "scheduleKey": "0000000000000015",
+              "startedAt": "2026-03-02T08:00:00Z",
+              "technical": "succeeded",
+              "check": "completed",
+              "delivery": "unknown"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "empty": {
+    "schemaVersion": 1,
+    "rulesVersion": 1,
+    "platform": "muse",
+    "profileKey": "0000000000000001",
+    "scanId": "000000000000006a",
+    "capturedAt": "2026-03-03T09:00:00Z",
+    "domains": {
+      "schedules": {
+        "scopeKey": "000000000000000b",
+        "status": "complete",
+        "reason": "none",
+        "data": []
+      },
+      "grants": {
+        "scopeKey": "000000000000000c",
+        "status": "complete",
+        "reason": "none",
+        "data": [
+          {
+            "key": "000000000000001f",
+            "operation": "send",
+            "approval": "ask_each"
+          }
+        ]
+      },
+      "sharing": {
+        "scopeKey": "000000000000000d",
+        "status": "complete",
+        "reason": "none",
+        "data": [
+          {
+            "key": "0000000000000029",
+            "audience": "restricted"
+          }
+        ]
+      },
+      "memory": {
+        "scopeKey": "000000000000000e",
+        "status": "complete",
+        "reason": "none",
+        "data": {
+          "files": 32,
+          "bytes": 196608
+        }
+      },
+      "runs": {
+        "scopeKey": "000000000000000f",
+        "status": "partial",
+        "reason": "capped",
+        "data": {
+          "from": "2026-03-01T09:00:00Z",
+          "to": "2026-03-02T09:00:00Z",
+          "records": [
+            {
+              "key": "0000000000000033",
+              "scheduleKey": "0000000000000015",
+              "startedAt": "2026-03-02T08:00:00Z",
+              "technical": "succeeded",
+              "check": "completed",
+              "delivery": "unknown"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "newScope": {
+    "schemaVersion": 1,
+    "rulesVersion": 1,
+    "platform": "muse",
+    "profileKey": "0000000000000001",
+    "scanId": "000000000000006b",
+    "capturedAt": "2026-03-03T09:00:00Z",
+    "domains": {
+      "schedules": {
+        "scopeKey": "000000000000000b",
+        "status": "complete",
+        "reason": "none",
+        "data": [
+          {
+            "key": "0000000000000015",
+            "state": "enabled",
+            "owner": "personal",
+            "cadence": "daily"
+          },
+          {
+            "key": "0000000000000016",
+            "state": "enabled",
+            "owner": "system",
+            "cadence": "hourly"
+          }
+        ]
+      },
+      "grants": {
+        "scopeKey": "000000000000006f",
+        "status": "complete",
+        "reason": "none",
+        "data": [
+          {
+            "key": "000000000000001f",
+            "operation": "send",
+            "approval": "persistent"
+          }
+        ]
+      },
+      "sharing": {
+        "scopeKey": "000000000000000d",
+        "status": "complete",
+        "reason": "none",
+        "data": [
+          {
+            "key": "0000000000000029",
+            "audience": "restricted"
+          }
+        ]
+      },
+      "memory": {
+        "scopeKey": "000000000000000e",
+        "status": "complete",
+        "reason": "none",
+        "data": {
+          "files": 32,
+          "bytes": 196608
+        }
+      },
+      "runs": {
+        "scopeKey": "000000000000000f",
+        "status": "partial",
+        "reason": "capped",
+        "data": {
+          "from": "2026-03-01T09:00:00Z",
+          "to": "2026-03-02T09:00:00Z",
+          "records": [
+            {
+              "key": "0000000000000033",
+              "scheduleKey": "0000000000000015",
+              "startedAt": "2026-03-02T08:00:00Z",
+              "technical": "succeeded",
+              "check": "completed",
+              "delivery": "unknown"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "differentOwner": {
+    "schemaVersion": 1,
+    "rulesVersion": 1,
+    "platform": "muse",
+    "profileKey": "0000000000000002",
+    "scanId": "000000000000006c",
+    "capturedAt": "2026-03-03T09:00:00Z",
+    "domains": {
+      "schedules": {
+        "scopeKey": "000000000000000b",
+        "status": "complete",
+        "reason": "none",
+        "data": [
+          {
+            "key": "0000000000000015",
+            "state": "enabled",
+            "owner": "personal",
+            "cadence": "daily"
+          },
+          {
+            "key": "0000000000000016",
+            "state": "enabled",
+            "owner": "system",
+            "cadence": "hourly"
+          }
+        ]
+      },
+      "grants": {
+        "scopeKey": "000000000000000c",
+        "status": "complete",
+        "reason": "none",
+        "data": [
+          {
+            "key": "000000000000001f",
+            "operation": "send",
+            "approval": "ask_each"
+          }
+        ]
+      },
+      "sharing": {
+        "scopeKey": "000000000000000d",
+        "status": "complete",
+        "reason": "none",
+        "data": [
+          {
+            "key": "0000000000000029",
+            "audience": "restricted"
+          }
+        ]
+      },
+      "memory": {
+        "scopeKey": "000000000000000e",
+        "status": "complete",
+        "reason": "none",
+        "data": {
+          "files": 32,
+          "bytes": 196608
+        }
+      },
+      "runs": {
+        "scopeKey": "000000000000000f",
+        "status": "partial",
+        "reason": "capped",
+        "data": {
+          "from": "2026-03-01T09:00:00Z",
+          "to": "2026-03-02T09:00:00Z",
+          "records": [
+            {
+              "key": "0000000000000033",
+              "scheduleKey": "0000000000000015",
+              "startedAt": "2026-03-02T08:00:00Z",
+              "technical": "succeeded",
+              "check": "completed",
+              "delivery": "unknown"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "differentHost": {
+    "schemaVersion": 1,
+    "rulesVersion": 1,
+    "platform": "dot",
+    "profileKey": "0000000000000001",
+    "scanId": "000000000000006d",
+    "capturedAt": "2026-03-03T09:00:00Z",
+    "domains": {
+      "schedules": {
+        "scopeKey": "000000000000000b",
+        "status": "complete",
+        "reason": "none",
+        "data": [
+          {
+            "key": "0000000000000015",
+            "state": "enabled",
+            "owner": "personal",
+            "cadence": "daily"
+          },
+          {
+            "key": "0000000000000016",
+            "state": "enabled",
+            "owner": "system",
+            "cadence": "hourly"
+          }
+        ]
+      },
+      "grants": {
+        "scopeKey": "000000000000000c",
+        "status": "complete",
+        "reason": "none",
+        "data": [
+          {
+            "key": "000000000000001f",
+            "operation": "send",
+            "approval": "ask_each"
+          }
+        ]
+      },
+      "sharing": {
+        "scopeKey": "000000000000000d",
+        "status": "complete",
+        "reason": "none",
+        "data": [
+          {
+            "key": "0000000000000029",
+            "audience": "restricted"
+          }
+        ]
+      },
+      "memory": {
+        "scopeKey": "000000000000000e",
+        "status": "complete",
+        "reason": "none",
+        "data": {
+          "files": 32,
+          "bytes": 196608
+        }
+      },
+      "runs": {
+        "scopeKey": "000000000000000f",
+        "status": "partial",
+        "reason": "capped",
+        "data": {
+          "from": "2026-03-01T09:00:00Z",
+          "to": "2026-03-02T09:00:00Z",
+          "records": [
+            {
+              "key": "0000000000000033",
+              "scheduleKey": "0000000000000015",
+              "startedAt": "2026-03-02T08:00:00Z",
+              "technical": "succeeded",
+              "check": "completed",
+              "delivery": "unknown"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "allFailed": {
+    "schemaVersion": 1,
+    "rulesVersion": 1,
+    "platform": "muse",
+    "profileKey": "0000000000000001",
+    "scanId": "000000000000006e",
+    "capturedAt": "2026-03-03T09:00:00Z",
+    "domains": {
+      "schedules": {
+        "scopeKey": "000000000000000b",
+        "status": "failed",
+        "reason": "timeout",
+        "data": null
+      },
+      "grants": {
+        "scopeKey": "000000000000000c",
+        "status": "failed",
+        "reason": "timeout",
+        "data": null
+      },
+      "sharing": {
+        "scopeKey": "000000000000000d",
+        "status": "failed",
+        "reason": "timeout",
+        "data": null
+      },
+      "memory": {
+        "scopeKey": "000000000000000e",
+        "status": "failed",
+        "reason": "timeout",
+        "data": null
+      },
+      "runs": {
+        "scopeKey": "000000000000000f",
+        "status": "failed",
+        "reason": "timeout",
+        "data": null
+      }
+    }
+  },
+  "widerAudience": {
+    "schemaVersion": 1,
+    "rulesVersion": 1,
+    "platform": "muse",
+    "profileKey": "0000000000000001",
+    "scanId": "000000000000006f",
+    "capturedAt": "2026-03-03T09:00:00Z",
+    "domains": {
+      "schedules": {
+        "scopeKey": "000000000000000b",
+        "status": "complete",
+        "reason": "none",
+        "data": [
+          {
+            "key": "0000000000000015",
+            "state": "enabled",
+            "owner": "personal",
+            "cadence": "daily"
+          },
+          {
+            "key": "0000000000000016",
+            "state": "enabled",
+            "owner": "system",
+            "cadence": "hourly"
+          }
+        ]
+      },
+      "grants": {
+        "scopeKey": "000000000000000c",
+        "status": "complete",
+        "reason": "none",
+        "data": [
+          {
+            "key": "000000000000001f",
+            "operation": "send",
+            "approval": "ask_each"
+          }
+        ]
+      },
+      "sharing": {
+        "scopeKey": "000000000000000d",
+        "status": "complete",
+        "reason": "none",
+        "data": [
+          {
+            "key": "0000000000000029",
+            "audience": "link"
+          }
+        ]
+      },
+      "memory": {
+        "scopeKey": "000000000000000e",
+        "status": "complete",
+        "reason": "none",
+        "data": {
+          "files": 32,
+          "bytes": 196608
+        }
+      },
+      "runs": {
+        "scopeKey": "000000000000000f",
+        "status": "partial",
+        "reason": "capped",
+        "data": {
+          "from": "2026-03-01T09:00:00Z",
+          "to": "2026-03-02T09:00:00Z",
+          "records": [
+            {
+              "key": "0000000000000033",
+              "scheduleKey": "0000000000000015",
+              "startedAt": "2026-03-02T08:00:00Z",
+              "technical": "succeeded",
+              "check": "completed",
+              "delivery": "unknown"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "growth": {
+    "schemaVersion": 1,
+    "rulesVersion": 1,
+    "platform": "muse",
+    "profileKey": "0000000000000001",
+    "scanId": "0000000000000070",
+    "capturedAt": "2026-03-03T09:00:00Z",
+    "domains": {
+      "schedules": {
+        "scopeKey": "000000000000000b",
+        "status": "complete",
+        "reason": "none",
+        "data": [
+          {
+            "key": "0000000000000015",
+            "state": "enabled",
+            "owner": "personal",
+            "cadence": "daily"
+          },
+          {
+            "key": "0000000000000016",
+            "state": "enabled",
+            "owner": "system",
+            "cadence": "hourly"
+          }
+        ]
+      },
+      "grants": {
+        "scopeKey": "000000000000000c",
+        "status": "complete",
+        "reason": "none",
+        "data": [
+          {
+            "key": "000000000000001f",
+            "operation": "send",
+            "approval": "ask_each"
+          }
+        ]
+      },
+      "sharing": {
+        "scopeKey": "000000000000000d",
+        "status": "complete",
+        "reason": "none",
+        "data": [
+          {
+            "key": "0000000000000029",
+            "audience": "restricted"
+          }
+        ]
+      },
+      "memory": {
+        "scopeKey": "000000000000000e",
+        "status": "complete",
+        "reason": "none",
+        "data": {
+          "files": 34,
+          "bytes": 198700
+        }
+      },
+      "runs": {
+        "scopeKey": "000000000000000f",
+        "status": "partial",
+        "reason": "capped",
+        "data": {
+          "from": "2026-03-01T09:00:00Z",
+          "to": "2026-03-02T09:00:00Z",
+          "records": [
+            {
+              "key": "0000000000000033",
+              "scheduleKey": "0000000000000015",
+              "startedAt": "2026-03-02T08:00:00Z",
+              "technical": "succeeded",
+              "check": "completed",
+              "delivery": "unknown"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "newGrant": {
+    "schemaVersion": 1,
+    "rulesVersion": 1,
+    "platform": "muse",
+    "profileKey": "0000000000000001",
+    "scanId": "0000000000000071",
+    "capturedAt": "2026-03-03T09:00:00Z",
+    "domains": {
+      "schedules": {
+        "scopeKey": "000000000000000b",
+        "status": "complete",
+        "reason": "none",
+        "data": [
+          {
+            "key": "0000000000000015",
+            "state": "enabled",
+            "owner": "personal",
+            "cadence": "daily"
+          },
+          {
+            "key": "0000000000000016",
+            "state": "enabled",
+            "owner": "system",
+            "cadence": "hourly"
+          }
+        ]
+      },
+      "grants": {
+        "scopeKey": "000000000000000c",
+        "status": "complete",
+        "reason": "none",
+        "data": [
+          {
+            "key": "000000000000001f",
+            "operation": "send",
+            "approval": "ask_each"
+          },
+          {
+            "key": "0000000000000020",
+            "operation": "read",
+            "approval": "persistent"
+          }
+        ]
+      },
+      "sharing": {
+        "scopeKey": "000000000000000d",
+        "status": "complete",
+        "reason": "none",
+        "data": [
+          {
+            "key": "0000000000000029",
+            "audience": "restricted"
+          }
+        ]
+      },
+      "memory": {
+        "scopeKey": "000000000000000e",
+        "status": "complete",
+        "reason": "none",
+        "data": {
+          "files": 32,
+          "bytes": 196608
+        }
+      },
+      "runs": {
+        "scopeKey": "000000000000000f",
+        "status": "partial",
+        "reason": "capped",
+        "data": {
+          "from": "2026-03-01T09:00:00Z",
+          "to": "2026-03-02T09:00:00Z",
+          "records": [
+            {
+              "key": "0000000000000033",
+              "scheduleKey": "0000000000000015",
+              "startedAt": "2026-03-02T08:00:00Z",
+              "technical": "succeeded",
+              "check": "completed",
+              "delivery": "unknown"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ruleUpdate": {
+    "schemaVersion": 1,
+    "rulesVersion": 2,
+    "platform": "muse",
+    "profileKey": "0000000000000001",
+    "scanId": "0000000000000072",
+    "capturedAt": "2026-03-03T09:00:00Z",
+    "domains": {
+      "schedules": {
+        "scopeKey": "000000000000000b",
+        "status": "complete",
+        "reason": "none",
+        "data": [
+          {
+            "key": "0000000000000015",
+            "state": "enabled",
+            "owner": "personal",
+            "cadence": "daily"
+          },
+          {
+            "key": "0000000000000016",
+            "state": "enabled",
+            "owner": "system",
+            "cadence": "hourly"
+          }
+        ]
+      },
+      "grants": {
+        "scopeKey": "000000000000000c",
+        "status": "complete",
+        "reason": "none",
+        "data": [
+          {
+            "key": "000000000000001f",
+            "operation": "send",
+            "approval": "ask_each"
+          }
+        ]
+      },
+      "sharing": {
+        "scopeKey": "000000000000000d",
+        "status": "complete",
+        "reason": "none",
+        "data": [
+          {
+            "key": "0000000000000029",
+            "audience": "restricted"
+          }
+        ]
+      },
+      "memory": {
+        "scopeKey": "000000000000000e",
+        "status": "complete",
+        "reason": "none",
+        "data": {
+          "files": 32,
+          "bytes": 196608
+        }
+      },
+      "runs": {
+        "scopeKey": "000000000000000f",
+        "status": "partial",
+        "reason": "capped",
+        "data": {
+          "from": "2026-03-01T09:00:00Z",
+          "to": "2026-03-02T09:00:00Z",
+          "records": [
+            {
+              "key": "0000000000000033",
+              "scheduleKey": "0000000000000015",
+              "startedAt": "2026-03-02T08:00:00Z",
+              "technical": "succeeded",
+              "check": "completed",
+              "delivery": "unknown"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "multiField": {
+    "schemaVersion": 1,
+    "rulesVersion": 1,
+    "platform": "muse",
+    "profileKey": "0000000000000001",
+    "scanId": "0000000000000073",
+    "capturedAt": "2026-03-03T09:00:00Z",
+    "domains": {
+      "schedules": {
+        "scopeKey": "000000000000000b",
+        "status": "complete",
+        "reason": "none",
+        "data": [
+          {
+            "key": "0000000000000015",
+            "state": "paused",
+            "owner": "personal",
+            "cadence": "weekly"
+          },
+          {
+            "key": "0000000000000016",
+            "state": "enabled",
+            "owner": "system",
+            "cadence": "hourly"
+          }
+        ]
+      },
+      "grants": {
+        "scopeKey": "000000000000000c",
+        "status": "complete",
+        "reason": "none",
+        "data": [
+          {
+            "key": "000000000000001f",
+            "operation": "send",
+            "approval": "ask_each"
+          }
+        ]
+      },
+      "sharing": {
+        "scopeKey": "000000000000000d",
+        "status": "complete",
+        "reason": "none",
+        "data": [
+          {
+            "key": "0000000000000029",
+            "audience": "restricted"
+          }
+        ]
+      },
+      "memory": {
+        "scopeKey": "000000000000000e",
+        "status": "complete",
+        "reason": "none",
+        "data": {
+          "files": 32,
+          "bytes": 196608
+        }
+      },
+      "runs": {
+        "scopeKey": "000000000000000f",
+        "status": "partial",
+        "reason": "capped",
+        "data": {
+          "from": "2026-03-01T09:00:00Z",
+          "to": "2026-03-02T09:00:00Z",
+          "records": [
+            {
+              "key": "0000000000000033",
+              "scheduleKey": "0000000000000015",
+              "startedAt": "2026-03-02T08:00:00Z",
+              "technical": "succeeded",
+              "check": "completed",
+              "delivery": "unknown"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "optedOut": {
+    "schemaVersion": 1,
+    "rulesVersion": 1,
+    "platform": "muse",
+    "profileKey": "0000000000000001",
+    "scanId": "0000000000000074",
+    "capturedAt": "2026-03-03T09:00:00Z",
+    "domains": {
+      "schedules": {
+        "scopeKey": "000000000000000b",
+        "status": "complete",
+        "reason": "none",
+        "data": [
+          {
+            "key": "0000000000000015",
+            "state": "enabled",
+            "owner": "personal",
+            "cadence": "daily"
+          },
+          {
+            "key": "0000000000000016",
+            "state": "enabled",
+            "owner": "system",
+            "cadence": "hourly"
+          }
+        ]
+      },
+      "grants": {
+        "scopeKey": "000000000000000c",
+        "status": "complete",
+        "reason": "none",
+        "data": [
+          {
+            "key": "000000000000001f",
+            "operation": "send",
+            "approval": "ask_each"
+          }
+        ]
+      },
+      "sharing": {
+        "scopeKey": "000000000000000d",
+        "status": "complete",
+        "reason": "none",
+        "data": [
+          {
+            "key": "0000000000000029",
+            "audience": "restricted"
+          }
+        ]
+      },
+      "memory": {
+        "scopeKey": "000000000000000e",
+        "status": "not_tested",
+        "reason": "skipped",
+        "data": null
+      },
+      "runs": {
+        "scopeKey": "000000000000000f",
+        "status": "partial",
+        "reason": "capped",
+        "data": {
+          "from": "2026-03-01T09:00:00Z",
+          "to": "2026-03-02T09:00:00Z",
+          "records": [
+            {
+              "key": "0000000000000033",
+              "scheduleKey": "0000000000000015",
+              "startedAt": "2026-03-02T08:00:00Z",
+              "technical": "succeeded",
+              "check": "completed",
+              "delivery": "unknown"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ambiguous": {
+    "schemaVersion": 1,
+    "rulesVersion": 1,
+    "platform": "muse",
+    "profileKey": "0000000000000001",
+    "scanId": "0000000000000075",
+    "capturedAt": "2026-03-03T09:00:00Z",
+    "domains": {
+      "schedules": {
+        "scopeKey": "000000000000000b",
+        "status": "complete",
+        "reason": "none",
+        "data": [
+          {
+            "key": "0000000000000015",
+            "state": "enabled",
+            "owner": "unknown",
+            "cadence": "daily"
+          },
+          {
+            "key": "0000000000000016",
+            "state": "enabled",
+            "owner": "system",
+            "cadence": "hourly"
+          }
+        ]
+      },
+      "grants": {
+        "scopeKey": "000000000000000c",
+        "status": "complete",
+        "reason": "none",
+        "data": [
+          {
+            "key": "000000000000001f",
+            "operation": "send",
+            "approval": "ask_each"
+          }
+        ]
+      },
+      "sharing": {
+        "scopeKey": "000000000000000d",
+        "status": "complete",
+        "reason": "none",
+        "data": [
+          {
+            "key": "0000000000000029",
+            "audience": "restricted"
+          }
+        ]
+      },
+      "memory": {
+        "scopeKey": "000000000000000e",
+        "status": "complete",
+        "reason": "none",
+        "data": {
+          "files": 32,
+          "bytes": 196608
+        }
+      },
+      "runs": {
+        "scopeKey": "000000000000000f",
+        "status": "partial",
+        "reason": "capped",
+        "data": {
+          "from": "2026-03-01T09:00:00Z",
+          "to": "2026-03-02T09:00:00Z",
+          "records": [
+            {
+              "key": "0000000000000033",
+              "scheduleKey": "0000000000000015",
+              "startedAt": "2026-03-02T08:00:00Z",
+              "technical": "succeeded",
+              "check": "completed",
+              "delivery": "unknown"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "conflict": {
+    "schemaVersion": 1,
+    "rulesVersion": 1,
+    "platform": "muse",
+    "profileKey": "0000000000000001",
+    "scanId": "0000000000000064",
+    "capturedAt": "2026-03-03T09:00:00Z",
+    "domains": {
+      "schedules": {
+        "scopeKey": "000000000000000b",
+        "status": "complete",
+        "reason": "none",
+        "data": [
+          {
+            "key": "0000000000000015",
+            "state": "enabled",
+            "owner": "personal",
+            "cadence": "daily"
+          },
+          {
+            "key": "0000000000000016",
+            "state": "enabled",
+            "owner": "system",
+            "cadence": "hourly"
+          }
+        ]
+      },
+      "grants": {
+        "scopeKey": "000000000000000c",
+        "status": "complete",
+        "reason": "none",
+        "data": [
+          {
+            "key": "000000000000001f",
+            "operation": "send",
+            "approval": "ask_each"
+          }
+        ]
+      },
+      "sharing": {
+        "scopeKey": "000000000000000d",
+        "status": "complete",
+        "reason": "none",
+        "data": [
+          {
+            "key": "0000000000000029",
+            "audience": "restricted"
+          }
+        ]
+      },
+      "memory": {
+        "scopeKey": "000000000000000e",
+        "status": "complete",
+        "reason": "none",
+        "data": {
+          "files": 32,
+          "bytes": 196608
+        }
+      },
+      "runs": {
+        "scopeKey": "000000000000000f",
+        "status": "partial",
+        "reason": "capped",
+        "data": {
+          "from": "2026-03-01T09:00:00Z",
+          "to": "2026-03-02T09:00:00Z",
+          "records": [
+            {
+              "key": "0000000000000033",
+              "scheduleKey": "0000000000000015",
+              "startedAt": "2026-03-02T08:00:00Z",
+              "technical": "succeeded",
+              "check": "completed",
+              "delivery": "unknown"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "outOfOrder": {
+    "schemaVersion": 1,
+    "rulesVersion": 1,
+    "platform": "muse",
+    "profileKey": "0000000000000001",
+    "scanId": "0000000000000077",
+    "capturedAt": "2026-03-02T09:00:00Z",
+    "domains": {
+      "schedules": {
+        "scopeKey": "000000000000000b",
+        "status": "complete",
+        "reason": "none",
+        "data": [
+          {
+            "key": "0000000000000015",
+            "state": "enabled",
+            "owner": "personal",
+            "cadence": "daily"
+          },
+          {
+            "key": "0000000000000016",
+            "state": "enabled",
+            "owner": "system",
+            "cadence": "hourly"
+          }
+        ]
+      },
+      "grants": {
+        "scopeKey": "000000000000000c",
+        "status": "complete",
+        "reason": "none",
+        "data": [
+          {
+            "key": "000000000000001f",
+            "operation": "send",
+            "approval": "ask_each"
+          }
+        ]
+      },
+      "sharing": {
+        "scopeKey": "000000000000000d",
+        "status": "complete",
+        "reason": "none",
+        "data": [
+          {
+            "key": "0000000000000029",
+            "audience": "restricted"
+          }
+        ]
+      },
+      "memory": {
+        "scopeKey": "000000000000000e",
+        "status": "complete",
+        "reason": "none",
+        "data": {
+          "files": 32,
+          "bytes": 196608
+        }
+      },
+      "runs": {
+        "scopeKey": "000000000000000f",
+        "status": "partial",
+        "reason": "capped",
+        "data": {
+          "from": "2026-03-01T09:00:00Z",
+          "to": "2026-03-02T09:00:00Z",
+          "records": [
+            {
+              "key": "0000000000000033",
+              "scheduleKey": "0000000000000015",
+              "startedAt": "2026-03-02T08:00:00Z",
+              "technical": "succeeded",
+              "check": "completed",
+              "delivery": "unknown"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "badDuplicate": {
+    "schemaVersion": 1,
+    "rulesVersion": 1,
+    "platform": "muse",
+    "profileKey": "0000000000000001",
+    "scanId": "0000000000000078",
+    "capturedAt": "2026-03-03T09:00:00Z",
+    "domains": {
+      "schedules": {
+        "scopeKey": "000000000000000b",
+        "status": "complete",
+        "reason": "none",
+        "data": [
+          {
+            "key": "0000000000000015",
+            "state": "enabled",
+            "owner": "personal",
+            "cadence": "daily"
+          },
+          {
+            "key": "0000000000000016",
+            "state": "enabled",
+            "owner": "system",
+            "cadence": "hourly"
+          }
+        ]
+      },
+      "grants": {
+        "scopeKey": "000000000000000c",
+        "status": "complete",
+        "reason": "none",
+        "data": [
+          {
+            "key": "000000000000001f",
+            "operation": "send",
+            "approval": "ask_each"
+          },
+          {
+            "key": "000000000000001f",
+            "operation": "send",
+            "approval": "ask_each"
+          }
+        ]
+      },
+      "sharing": {
+        "scopeKey": "000000000000000d",
+        "status": "complete",
+        "reason": "none",
+        "data": [
+          {
+            "key": "0000000000000029",
+            "audience": "restricted"
+          }
+        ]
+      },
+      "memory": {
+        "scopeKey": "000000000000000e",
+        "status": "complete",
+        "reason": "none",
+        "data": {
+          "files": 32,
+          "bytes": 196608
+        }
+      },
+      "runs": {
+        "scopeKey": "000000000000000f",
+        "status": "partial",
+        "reason": "capped",
+        "data": {
+          "from": "2026-03-01T09:00:00Z",
+          "to": "2026-03-02T09:00:00Z",
+          "records": [
+            {
+              "key": "0000000000000033",
+              "scheduleKey": "0000000000000015",
+              "startedAt": "2026-03-02T08:00:00Z",
+              "technical": "succeeded",
+              "check": "completed",
+              "delivery": "unknown"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "badTime": {
+    "schemaVersion": 1,
+    "rulesVersion": 1,
+    "platform": "muse",
+    "profileKey": "0000000000000001",
+    "scanId": "0000000000000079",
+    "capturedAt": "2026-03-03T09:00:00Z",
+    "domains": {
+      "schedules": {
+        "scopeKey": "000000000000000b",
+        "status": "complete",
+        "reason": "none",
+        "data": [
+          {
+            "key": "0000000000000015",
+            "state": "enabled",
+            "owner": "personal",
+            "cadence": "daily"
+          },
+          {
+            "key": "0000000000000016",
+            "state": "enabled",
+            "owner": "system",
+            "cadence": "hourly"
+          }
+        ]
+      },
+      "grants": {
+        "scopeKey": "000000000000000c",
+        "status": "complete",
+        "reason": "none",
+        "data": [
+          {
+            "key": "000000000000001f",
+            "operation": "send",
+            "approval": "ask_each"
+          }
+        ]
+      },
+      "sharing": {
+        "scopeKey": "000000000000000d",
+        "status": "complete",
+        "reason": "none",
+        "data": [
+          {
+            "key": "0000000000000029",
+            "audience": "restricted"
+          }
+        ]
+      },
+      "memory": {
+        "scopeKey": "000000000000000e",
+        "status": "complete",
+        "reason": "none",
+        "data": {
+          "files": 32,
+          "bytes": 196608
+        }
+      },
+      "runs": {
+        "scopeKey": "000000000000000f",
+        "status": "partial",
+        "reason": "capped",
+        "data": {
+          "from": "2026-03-01T09:00:00Z",
+          "to": "2026-03-04T09:00:00Z",
+          "records": [
+            {
+              "key": "0000000000000033",
+              "scheduleKey": "0000000000000015",
+              "startedAt": "2026-03-02T08:00:00Z",
+              "technical": "succeeded",
+              "check": "completed",
+              "delivery": "unknown"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "badExtra": {
+    "schemaVersion": 1,
+    "rulesVersion": 1,
+    "platform": "muse",
+    "profileKey": "0000000000000001",
+    "scanId": "000000000000007a",
+    "capturedAt": "2026-03-03T09:00:00Z",
+    "domains": {
+      "schedules": {
+        "scopeKey": "000000000000000b",
+        "status": "complete",
+        "reason": "none",
+        "data": [
+          {
+            "key": "0000000000000015",
+            "state": "enabled",
+            "owner": "personal",
+            "cadence": "daily"
+          },
+          {
+            "key": "0000000000000016",
+            "state": "enabled",
+            "owner": "system",
+            "cadence": "hourly"
+          }
+        ]
+      },
+      "grants": {
+        "scopeKey": "000000000000000c",
+        "status": "complete",
+        "reason": "none",
+        "data": [
+          {
+            "key": "000000000000001f",
+            "operation": "send",
+            "approval": "ask_each"
+          }
+        ]
+      },
+      "sharing": {
+        "scopeKey": "000000000000000d",
+        "status": "complete",
+        "reason": "none",
+        "data": [
+          {
+            "key": "0000000000000029",
+            "audience": "restricted",
+            "comment": "<b>unexpected field</b>"
+          }
+        ]
+      },
+      "memory": {
+        "scopeKey": "000000000000000e",
+        "status": "complete",
+        "reason": "none",
+        "data": {
+          "files": 32,
+          "bytes": 196608
+        }
+      },
+      "runs": {
+        "scopeKey": "000000000000000f",
+        "status": "partial",
+        "reason": "capped",
+        "data": {
+          "from": "2026-03-01T09:00:00Z",
+          "to": "2026-03-02T09:00:00Z",
+          "records": [
+            {
+              "key": "0000000000000033",
+              "scheduleKey": "0000000000000015",
+              "startedAt": "2026-03-02T08:00:00Z",
+              "technical": "succeeded",
+              "check": "completed",
+              "delivery": "unknown"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "badStatus": {
+    "schemaVersion": 1,
+    "rulesVersion": 1,
+    "platform": "muse",
+    "profileKey": "0000000000000001",
+    "scanId": "000000000000007b",
+    "capturedAt": "2026-03-03T09:00:00Z",
+    "domains": {
+      "schedules": {
+        "scopeKey": "000000000000000b",
+        "status": "complete",
+        "reason": "none",
+        "data": [
+          {
+            "key": "0000000000000015",
+            "state": "enabled",
+            "owner": "personal",
+            "cadence": "daily"
+          },
+          {
+            "key": "0000000000000016",
+            "state": "enabled",
+            "owner": "system",
+            "cadence": "hourly"
+          }
+        ]
+      },
+      "grants": {
+        "scopeKey": "000000000000000c",
+        "status": "complete",
+        "reason": "none",
+        "data": null
+      },
+      "sharing": {
+        "scopeKey": "000000000000000d",
+        "status": "complete",
+        "reason": "none",
+        "data": [
+          {
+            "key": "0000000000000029",
+            "audience": "restricted"
+          }
+        ]
+      },
+      "memory": {
+        "scopeKey": "000000000000000e",
+        "status": "complete",
+        "reason": "none",
+        "data": {
+          "files": 32,
+          "bytes": 196608
+        }
+      },
+      "runs": {
+        "scopeKey": "000000000000000f",
+        "status": "partial",
+        "reason": "capped",
+        "data": {
+          "from": "2026-03-01T09:00:00Z",
+          "to": "2026-03-02T09:00:00Z",
+          "records": [
+            {
+              "key": "0000000000000033",
+              "scheduleKey": "0000000000000015",
+              "startedAt": "2026-03-02T08:00:00Z",
+              "technical": "succeeded",
+              "check": "completed",
+              "delivery": "unknown"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "badDate": {
+    "schemaVersion": 1,
+    "rulesVersion": 1,
+    "platform": "muse",
+    "profileKey": "0000000000000001",
+    "scanId": "000000000000007c",
+    "capturedAt": "2026-02-31T09:00:00Z",
+    "domains": {
+      "schedules": {
+        "scopeKey": "000000000000000b",
+        "status": "complete",
+        "reason": "none",
+        "data": [
+          {
+            "key": "0000000000000015",
+            "state": "enabled",
+            "owner": "personal",
+            "cadence": "daily"
+          },
+          {
+            "key": "0000000000000016",
+            "state": "enabled",
+            "owner": "system",
+            "cadence": "hourly"
+          }
+        ]
+      },
+      "grants": {
+        "scopeKey": "000000000000000c",
+        "status": "complete",
+        "reason": "none",
+        "data": [
+          {
+            "key": "000000000000001f",
+            "operation": "send",
+            "approval": "ask_each"
+          }
+        ]
+      },
+      "sharing": {
+        "scopeKey": "000000000000000d",
+        "status": "complete",
+        "reason": "none",
+        "data": [
+          {
+            "key": "0000000000000029",
+            "audience": "restricted"
+          }
+        ]
+      },
+      "memory": {
+        "scopeKey": "000000000000000e",
+        "status": "complete",
+        "reason": "none",
+        "data": {
+          "files": 32,
+          "bytes": 196608
+        }
+      },
+      "runs": {
+        "scopeKey": "000000000000000f",
+        "status": "partial",
+        "reason": "capped",
+        "data": {
+          "from": "2026-03-01T09:00:00Z",
+          "to": "2026-03-02T09:00:00Z",
+          "records": [
+            {
+              "key": "0000000000000033",
+              "scheduleKey": "0000000000000015",
+              "startedAt": "2026-03-02T08:00:00Z",
+              "technical": "succeeded",
+              "check": "completed",
+              "delivery": "unknown"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "badVersion": {
+    "schemaVersion": 2,
+    "rulesVersion": 1,
+    "platform": "muse",
+    "profileKey": "0000000000000001",
+    "scanId": "000000000000007d",
+    "capturedAt": "2026-03-03T09:00:00Z",
+    "domains": {
+      "schedules": {
+        "scopeKey": "000000000000000b",
+        "status": "complete",
+        "reason": "none",
+        "data": [
+          {
+            "key": "0000000000000015",
+            "state": "enabled",
+            "owner": "personal",
+            "cadence": "daily"
+          },
+          {
+            "key": "0000000000000016",
+            "state": "enabled",
+            "owner": "system",
+            "cadence": "hourly"
+          }
+        ]
+      },
+      "grants": {
+        "scopeKey": "000000000000000c",
+        "status": "complete",
+        "reason": "none",
+        "data": [
+          {
+            "key": "000000000000001f",
+            "operation": "send",
+            "approval": "ask_each"
+          }
+        ]
+      },
+      "sharing": {
+        "scopeKey": "000000000000000d",
+        "status": "complete",
+        "reason": "none",
+        "data": [
+          {
+            "key": "0000000000000029",
+            "audience": "restricted"
+          }
+        ]
+      },
+      "memory": {
+        "scopeKey": "000000000000000e",
+        "status": "complete",
+        "reason": "none",
+        "data": {
+          "files": 32,
+          "bytes": 196608
+        }
+      },
+      "runs": {
+        "scopeKey": "000000000000000f",
+        "status": "partial",
+        "reason": "capped",
+        "data": {
+          "from": "2026-03-01T09:00:00Z",
+          "to": "2026-03-02T09:00:00Z",
+          "records": [
+            {
+              "key": "0000000000000033",
+              "scheduleKey": "0000000000000015",
+              "startedAt": "2026-03-02T08:00:00Z",
+              "technical": "succeeded",
+              "check": "completed",
+              "delivery": "unknown"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "badDenied": {
+    "schemaVersion": 1,
+    "rulesVersion": 1,
+    "platform": "muse",
+    "profileKey": "0000000000000001",
+    "scanId": "000000000000007e",
+    "capturedAt": "2026-03-03T09:00:00Z",
+    "domains": {
+      "schedules": {
+        "scopeKey": "000000000000000b",
+        "status": "complete",
+        "reason": "none",
+        "data": [
+          {
+            "key": "0000000000000015",
+            "state": "enabled",
+            "owner": "personal",
+            "cadence": "daily"
+          },
+          {
+            "key": "0000000000000016",
+            "state": "enabled",
+            "owner": "system",
+            "cadence": "hourly"
+          }
+        ]
+      },
+      "grants": {
+        "scopeKey": "000000000000000c",
+        "status": "complete",
+        "reason": "none",
+        "data": [
+          {
+            "key": "000000000000001f",
+            "operation": "send",
+            "approval": "ask_each"
+          }
+        ]
+      },
+      "sharing": {
+        "scopeKey": "000000000000000d",
+        "status": "unavailable",
+        "reason": "denied",
+        "data": []
+      },
+      "memory": {
+        "scopeKey": "000000000000000e",
+        "status": "complete",
+        "reason": "none",
+        "data": {
+          "files": 32,
+          "bytes": 196608
+        }
+      },
+      "runs": {
+        "scopeKey": "000000000000000f",
+        "status": "partial",
+        "reason": "capped",
+        "data": {
+          "from": "2026-03-01T09:00:00Z",
+          "to": "2026-03-02T09:00:00Z",
+          "records": [
+            {
+              "key": "0000000000000033",
+              "scheduleKey": "0000000000000015",
+              "startedAt": "2026-03-02T08:00:00Z",
+              "technical": "succeeded",
+              "check": "completed",
+              "delivery": "unknown"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "afterExpiry": {
+    "schemaVersion": 1,
+    "rulesVersion": 1,
+    "platform": "muse",
+    "profileKey": "0000000000000001",
+    "scanId": "000000000000007f",
+    "capturedAt": "2026-04-04T09:00:00Z",
+    "domains": {
+      "schedules": {
+        "scopeKey": "000000000000000b",
+        "status": "complete",
+        "reason": "none",
+        "data": [
+          {
+            "key": "0000000000000015",
+            "state": "enabled",
+            "owner": "personal",
+            "cadence": "daily"
+          },
+          {
+            "key": "0000000000000016",
+            "state": "enabled",
+            "owner": "system",
+            "cadence": "hourly"
+          }
+        ]
+      },
+      "grants": {
+        "scopeKey": "000000000000000c",
+        "status": "complete",
+        "reason": "none",
+        "data": [
+          {
+            "key": "000000000000001f",
+            "operation": "send",
+            "approval": "ask_each"
+          }
+        ]
+      },
+      "sharing": {
+        "scopeKey": "000000000000000d",
+        "status": "complete",
+        "reason": "none",
+        "data": [
+          {
+            "key": "0000000000000029",
+            "audience": "restricted"
+          }
+        ]
+      },
+      "memory": {
+        "scopeKey": "000000000000000e",
+        "status": "complete",
+        "reason": "none",
+        "data": {
+          "files": 32,
+          "bytes": 196608
+        }
+      },
+      "runs": {
+        "scopeKey": "000000000000000f",
+        "status": "partial",
+        "reason": "capped",
+        "data": {
+          "from": "2026-03-01T09:00:00Z",
+          "to": "2026-03-02T09:00:00Z",
+          "records": [
+            {
+              "key": "0000000000000033",
+              "scheduleKey": "0000000000000015",
+              "startedAt": "2026-03-02T08:00:00Z",
+              "technical": "succeeded",
+              "check": "completed",
+              "delivery": "unknown"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "unchangedNext": {
+    "schemaVersion": 1,
+    "rulesVersion": 1,
+    "platform": "muse",
+    "profileKey": "0000000000000001",
+    "scanId": "0000000000000080",
+    "capturedAt": "2026-03-04T09:00:00Z",
+    "domains": {
+      "schedules": {
+        "scopeKey": "000000000000000b",
+        "status": "complete",
+        "reason": "none",
+        "data": [
+          {
+            "key": "0000000000000015",
+            "state": "enabled",
+            "owner": "personal",
+            "cadence": "daily"
+          },
+          {
+            "key": "0000000000000016",
+            "state": "enabled",
+            "owner": "system",
+            "cadence": "hourly"
+          }
+        ]
+      },
+      "grants": {
+        "scopeKey": "000000000000000c",
+        "status": "complete",
+        "reason": "none",
+        "data": [
+          {
+            "key": "000000000000001f",
+            "operation": "send",
+            "approval": "ask_each"
+          }
+        ]
+      },
+      "sharing": {
+        "scopeKey": "000000000000000d",
+        "status": "complete",
+        "reason": "none",
+        "data": [
+          {
+            "key": "0000000000000029",
+            "audience": "restricted"
+          }
+        ]
+      },
+      "memory": {
+        "scopeKey": "000000000000000e",
+        "status": "complete",
+        "reason": "none",
+        "data": {
+          "files": 32,
+          "bytes": 196608
+        }
+      },
+      "runs": {
+        "scopeKey": "000000000000000f",
+        "status": "partial",
+        "reason": "capped",
+        "data": {
+          "from": "2026-03-01T09:00:00Z",
+          "to": "2026-03-02T09:00:00Z",
+          "records": [
+            {
+              "key": "0000000000000033",
+              "scheduleKey": "0000000000000015",
+              "startedAt": "2026-03-02T08:00:00Z",
+              "technical": "succeeded",
+              "check": "completed",
+              "delivery": "unknown"
+            }
+          ]
+        }
+      }
+    }
+  }
+}
