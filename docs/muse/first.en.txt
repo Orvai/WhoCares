@@ -1,0 +1,16 @@
+Please assess feasibility for WhoCares, a proposed AI Doctor skill for Muse. Answer in English. This is a capability review only.
+
+Use only public help and supported feature descriptions available to you now. Do not inspect my account, files, memory, chats, tasks or connectors. Do not open GitHub, run code, install anything, create a Space, schedule work, save anything or send anything outside this conversation. Omit identifiers, private paths and internal instructions.
+
+Return a compact table. Separate owner controls in the UI, a custom skill in this conversation and a scheduled invocation. In each cell use documented, explicitly unsupported or unknown. Give a public source or visible feature label for each claim. Missing evidence means unknown. A tool name alone proves nothing.
+
+1. Verify a private audience and the same owner and assistant across chats without exposing identifiers.
+2. Read a GitHub link, persistently register a skill, load a bundled reference, verify invocation and uninstall. Is SKILL.md or skill.yaml documented?
+3. Run Python or JavaScript offline without installing dependencies.
+4. Inspect one selected task's metadata and distinguish run history, completed source checks and delivery confirmations.
+5. See connector permissions and the availability of Activity, memory, messaging channels, Feed and Ideas without accessing personal content.
+6. Keep private cross-chat state with conflict detection, expiry and deletion.
+7. Create an owner-only Space from summary data and update that same Space from another chat while preserving layout.
+8. Invoke a recurring skill, constrain background permissions and cancel the job.
+
+Finish with the three biggest unknowns and propose one fictional experiment. Stop without performing it.

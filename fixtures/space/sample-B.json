@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "synthetic": true,
+  "scan": "B",
+  "capturedAt": "2026-12-17T07:00:00Z",
+  "personalSchedules": 5,
+  "systemFeedSchedules": 6,
+  "connectorCoverage": "denied",
+  "confirmedLinks": null,
+  "skillInvocation": "unknown",
+  "mode": "compared",
+  "personalScheduleDelta": 1
+}

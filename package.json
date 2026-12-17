@@ -1,7 +1,7 @@
 {
   "name": "ai-doctor",
   "version": "0.1.0",
-  "description": "Review changes to an assistant's tasks and access with dated evidence.",
+  "description": "WhoCares · AI Doctor compares synthetic assistant snapshots and prepares read-only Muse feasibility exercises.",
   "private": true,
   "type": "module",
   "engines": {
@@ -13,12 +13,17 @@
     "typecheck": "tsc --noEmit",
     "check": "npm run typecheck && npm test && npm run demo",
     "test:browser": "npm run demo && node test/browser.ts",
-    "examples": "node src/demo.ts --examples"
+    "examples": "node src/demo.ts --examples",
+    "muse": "node scripts/muse.ts"
   },
   "devDependencies": {
     "@types/node": "22.20.7",
     "axe-core": "4.11.1",
     "playwright": "1.58.2",
     "typescript": "5.9.3"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Orvai/WhoCares.git"
   }
 }

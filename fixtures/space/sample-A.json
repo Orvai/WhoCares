@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "synthetic": true,
+  "scan": "A",
+  "capturedAt": "2026-12-10T07:00:00Z",
+  "personalSchedules": 4,
+  "systemFeedSchedules": 6,
+  "connectorCoverage": "complete",
+  "confirmedLinks": 2,
+  "skillInvocation": "unknown",
+  "mode": "initial",
+  "personalScheduleDelta": null
+}
