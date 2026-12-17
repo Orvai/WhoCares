@@ -1,5 +1,6 @@
 ---
 name: ai-doctor
+license: MIT
 description: Run the WhoCares feasibility review when someone asks about AI Doctor on Muse or requests its fictional task example. Report evidence and uncertainties without accessing an account.
 ---
 

@@ -65,4 +65,6 @@ The proposed Muse integration adds a host adapter in front of validation and an 
 
 See the [developer guide](CONTRIBUTING.md) for the pinned tools, browser suite and an example change. Read the [privacy boundaries](SECURITY.md) before proposing any new input. The [research register](docs/references.md) covers design references and attribution.
 
-A project license is still pending. The package is private to prevent accidental npm publication.
+## License
+
+WhoCares is available under the [MIT License](LICENSE). The npm package stays private to prevent accidental registry publication.
