@@ -1,14 +1,15 @@
 # Local validation · 0.1.0
 
-This review used invented observations and local browser files. No live assistant or remote artifact participated.
+This review used invented observations and local browser files. No live assistant or remote artifact participated. The [Muse feasibility guide](muse/README.md) distinguishes documented features from verified operations.
 
 ## Results
 
 | Check | Observed |
 | --- | --- |
 | Strict TypeScript | Passed with TypeScript 5.9.3 |
-| Node tests | 63 passed, 0 failed. All 30 ordered scenarios passed, including nine rejection scenarios. |
+| Node tests | 73 passed, 0 failed. All 30 ordered scenarios passed, including nine rejection scenarios. |
 | Input | All 29 named snapshots checked, including intentionally invalid records. Additional tests cover repeated JSON keys, precision, hostile content, malformed windows, depth, byte and array limits. |
+| Pilot kit | First prompts work offline in both languages. Unexpected modes, paths and extra arguments fail. Both synthetic Space samples are rejected as v1 snapshots. The four committed HTML examples match the renderer. |
 | Reports | 18 scenarios per language, both script-free HTML and Markdown. Two additional interactive states per language. The long example exposes all 122 decisions on demand. |
 | Browser | Chromium 156.0.8078.4 with Playwright 1.58.2. All 40 HTML reports checked at 320, 390, 768 and 1440 CSS pixels. No subrequests, page errors or console errors observed in the report contexts. |
 | Accessibility | 38 axe-core audits passed for the configured WCAG A/AA tags. The two stress pages were checked for overflow and counts separately. Tested keyboard navigation, native disclosures, filter announcements in the DOM, 200% root text, dark browser preference, print generation and 320 px reflow. |

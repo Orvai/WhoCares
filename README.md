@@ -2,59 +2,67 @@
 
 Your AI assistant takes care of you. Who takes care of your AI assistant? **WhoCares does.**
 
-[עברית](README.he.md) · [Architecture](docs/architecture.md) · [Test results](docs/validation.md)
+[עברית](README.he.md) · [Try the Muse review](docs/muse/README.md) · [Architecture](docs/architecture.md) · [Validation](docs/validation.md) · [Research](docs/references.md)
 
-**What changed in your AI assistant since the last check?**
+WhoCares helps you answer **“What changed in my assistant, and what should I check first?”** Its AI Doctor engine compares dated observations and explains which claims the evidence supports.
 
-Email approval changed from asking every time to standing permission. A morning brief is paused. The assistant couldn’t check sharing. AI Doctor puts the two changes, the missing evidence and the next checks on one page.
+In the example below, sending email switched from asking every time to standing approval. A personal morning brief is paused. Sharing could not be checked. The two changed settings are worth reviewing. Neither proves that mail was sent or that a delivery was missed.
 
-**Offline prototype · Synthetic data only.** No account, API key, server, hosted model or browser extension required. No live assistant is connected.
+[![AI Doctor report showing two changes, a missing sharing inventory and an unconfirmed delivery](docs/images/review.png)](examples/hero.en.html)
 
-[![Review showing two changes, the missing sharing inventory and an unconfirmed delivery](docs/images/review.png)](examples/hero.en.html)
+## Start here
 
-## Try it in a minute
-
-Download the project and open one of the files below in a browser. Each HTML file stands alone and works with JavaScript disabled.
-
-| Start here | English | עברית |
+| Goal | How to try it | What works today |
 | --- | --- | --- |
-| 3 March · Two changes, sharing unavailable | [Review](examples/hero.en.html) | [סקירה](examples/hero.he.html) |
-| 4 March · Sharing visible again | [Recovery](examples/recover.en.html) | [חזרת הגישה](examples/recover.he.html) |
+| See a report | Download and open the [English](examples/hero.en.html) or [Hebrew](examples/hero.he.html) example in a browser | Standalone offline HTML, even with scripts disabled |
+| See how missing data is handled | Compare with the next visit in [English](examples/recover.en.html) or [Hebrew](examples/recover.he.html) | Each area has its own last complete date |
+| Explore Muse support | Copy the [English](docs/muse/first.en.txt) or [Hebrew](docs/muse/first.he.txt) question into a private chat | A guided review of documented capabilities without GitHub access |
+| Inspect the proposed skill | Read [SKILL.md](skill/ai-doctor/SKILL.md) and the [fictional exercise](skill/ai-doctor/references/example.md) | A small Markdown bundle for a later feasibility trial |
 
-1. Expand **How we know** on the sending approval. The prior setting asked every time. The report cannot tell whether mail was sent.
-2. Open **Background tasks**. The last observed run completed its source check. Delivery is still unconfirmed.
-3. In the recovery report, compare the dates beside sharing and permissions. The gap on 3 March remains visible. The unchanged audience on 2 and 4 March tells us nothing about the intervening day.
+**Current scope** · The code runs on synthetic data. Muse installation, account access, private storage, reusable Spaces and recurring checks are unverified. Keep personal exports and credentials out of this project. There is no backend or telemetry.
 
-## Build the gallery
+## Run locally
 
-With Node.js 24 or newer, from the project directory, run the following command. No packages need to be installed to generate the reports.
-
-```sh
-npm run demo
-```
-
-Open `dist/index.html` for 18 scenarios in English and Hebrew. Every scenario has an HTML report and a compact Markdown version. The gallery also includes first use, partial results, verified empty lists, a failed scan, a scope change and a long list.
-
-For the **optional interactive preview**, open `dist/hero.interactive.en.html`. Filter changes, select checks and review the exact text before copying. The page never sends a message. Open `dist/recover.interactive.en.html` to see the same template with different data and no carried-over selections. The name Instinct identifies an experiment in local rendering. Host support is unverified.
-
-## How it works
-
-The [v1 contract](contract/snapshot.schema.json) describes inventories of schedules, grants, sharing and memory totals. Run records are separate observations. The [comparison engine](src/compare.ts) matches complete records within a single platform, profile and scope. It retains a separate reference date for each area while processing the example.
-
-The [presentation layer](src/present.ts) removes internal identifiers. A shared set of [localized descriptions](src/report/copy.ts) supplies the standalone page, text summary and optional interactive page. The demo accepts only named synthetic examples. Do not put personal exports in this directory.
-
-## Develop
+From a checkout with Node.js 24 or newer, run these commands. The demo, tests and prompt helper require no package installation.
 
 ```sh
 npm test
-npm ci --ignore-scripts
-npm run check
-npx playwright install chromium
-npm run test:browser
+npm run demo
+npm run --silent muse -- first en
 ```
 
-`npm test` runs without dependencies. The remaining commands install the pinned development tools, type-check the project, rebuild the reports and run browser checks. See [Contributing](CONTRIBUTING.md) for a small first change and [Privacy and boundaries](SECURITY.md) for the constraints on future adapters.
+Open `dist/index.html` for 18 scenarios in English and Hebrew, each in standalone HTML and compact Markdown. The gallery includes a failed review, an empty inventory, a change in scope and a long report. The final command prints a question for you to review and copy. It sends nothing.
 
-## Status
+1. In **How we know**, check the prior and current sending approval.
+2. In **Background tasks**, distinguish process completion, source check and delivery.
+3. In the recovery report, sharing compares 4 March with 2 March. The other areas compare 4 March with 3 March. The missing day stays visible.
 
-Local review build 0.1.0. Account access, recurring collection, private storage and assistant installation remain unverified. An open-source license and public release are pending an owner decision.
+An optional local interactive experiment lives in `dist/hero.interactive.en.html`. Filter changes and preview suggested checks before copying them. The page has no assistant connection. The Instinct label identifies a future rendering experiment.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  F["Fictional snapshots"] --> V["Validate v1"]
+  V --> C["Compare each complete area"]
+  C --> P["Remove identity keys"]
+  P --> H["Standalone HTML"]
+  P --> M["Markdown"]
+  P --> I["Local interactive demo"]
+```
+
+The proposed Muse integration adds a host adapter in front of validation and an optional private Space after projection. Its first goal is a verifiable answer about one recurring task. [Design decisions and milestones](docs/design.md) explain how automation, memory suggestions and approvals would work.
+
+| Where | Responsibility |
+| --- | --- |
+| [contract](contract/snapshot.schema.json) · [fixtures](fixtures/) | Versioned observations, ordered scenarios and separate display samples |
+| [src/contract.ts](src/contract.ts) · [src/compare.ts](src/compare.ts) | Validation, per-source references, replay, coverage and grouped changes |
+| [src/present.ts](src/present.ts) · [src/report](src/report/) | Minimized demonstration views and bilingual rendering |
+| [skill/ai-doctor](skill/ai-doctor/) · [docs/muse](docs/muse/) | Read-only pilot instructions and the evidence needed before integration |
+| [test](test/) · [workflow](.github/workflows/check.yml) | Contract, comparison, prompt, rendering, accessibility and browser checks |
+
+## Contribute
+
+See the [developer guide](CONTRIBUTING.md) for the pinned tools, browser suite and an example change. Read the [privacy boundaries](SECURITY.md) before proposing any new input. The [research register](docs/references.md) covers design references and attribution.
+
+A project license is still pending. The package is private to prevent accidental npm publication.

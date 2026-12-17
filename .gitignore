@@ -9,3 +9,13 @@ private/
 reports/
 *PRIVATE*
 *Codex-Context*
+
+# Keep assistant exports, credentials and local trial evidence out of Git.
+local/
+pilot-results/
+*.pem
+*.key
+*.p12
+*.har
+*.jsonl
+.npmrc

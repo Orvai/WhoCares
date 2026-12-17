@@ -1,6 +1,8 @@
 # How AI Doctor compares two checks
 
-The unit of comparison is **one complete inventory in one scope**. A check can
+[Home](../README.md) · [Muse design](design.md) · [Probe plan](muse/README.md) · [Test results](validation.md)
+
+This page describes the working offline code. The unit of comparison is **one complete inventory in one scope**. A check can
 compare three areas while the fourth is unavailable. Each area carries its own
 reference date.
 
@@ -55,7 +57,13 @@ successful delivery or any relationship between the task and sending approval.
   keeping every group accessible.
 - **Rejection and replay.** Invalid inputs, conflicting scan IDs and stale
   captures leave state untouched. A retained identical scan ID and canonical
-  content yield `replay`. Reuse `result.original` without emitting changes again.
+  content yield `replay` while all supporting observations remain eligible.
+  Reuse `result.original` without emitting changes again. A report whose older
+  evidence has expired cannot be replayed, even if the newer snapshot remains
+  eligible as a baseline. The demo advances time only on accepted captures.
+- **Simultaneous attempts.** When two latest attempts share the same timestamp,
+  keep stages they agree on. Conflicting stages become unknown. An opaque
+  resource key cannot establish order within a second.
 
 ## Before connecting a host
 
