@@ -1,4 +1,6 @@
-# AI Doctor
+# WhoCares
+
+העוזר שלך דואג לך. מי דואג לעוזר שלך? **WhoCares**.
 
 [English](README.md) · [ארכיטקטורה](docs/architecture.md) · [תוצאות הבדיקות](docs/validation.md)
 

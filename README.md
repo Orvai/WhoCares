@@ -1,4 +1,6 @@
-# AI Doctor
+# WhoCares
+
+Your AI assistant takes care of you. Who takes care of your AI assistant? **WhoCares does.**
 
 [עברית](README.he.md) · [Architecture](docs/architecture.md) · [Test results](docs/validation.md)
 
