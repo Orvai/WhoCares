@@ -17,6 +17,7 @@ export type Change = {
 }
 
 type References = Partial<Record<Domain, string>>
+type RunEvidence = Pick<Run, 'startedAt' | 'technical' | 'check' | 'delivery'>
 export type Result = {
   mode: 'initial' | 'compared' | 'unverified' | 'replay' | 'reject'
   current?: Snapshot
@@ -29,11 +30,13 @@ export type Result = {
   flags: string[]
   changes: Change[]
   conditions: { persistentGrants: string[], pausedPersonal: string[] }
-  latestBySchedule: Record<string, Run>
+  latestBySchedule: Record<string, RunEvidence>
 }
 
 type Observation = Result & { current: Snapshot }
-export type State = ReadonlyMap<string, readonly Observation[]>
+// A report may reference an older observation that expires before its own scan.
+type HistoryEntry = Observation | { current: Snapshot }
+export type State = ReadonlyMap<string, readonly HistoryEntry[]>
 export function initialState(): State { return new Map() }
 
 function empty(mode: Result['mode'], ...flags: string[]): Result {
@@ -125,6 +128,16 @@ function observe(result: Observation, flags: Set<string>) {
     if (!observed.has(run.scheduleKey)) continue
     const last = result.latestBySchedule[run.scheduleKey]
     if (!last || run.startedAt > last.startedAt) result.latestBySchedule[run.scheduleKey] = run
+    else if (run.startedAt === last.startedAt) {
+      // Timestamps have only second precision. An opaque key cannot establish
+      // which attempt was last. Keep only the stages all tied attempts agree on.
+      result.latestBySchedule[run.scheduleKey] = {
+        startedAt: run.startedAt,
+        technical: last.technical === run.technical ? run.technical : 'unknown',
+        check: last.check === run.check ? run.check : 'unknown',
+        delivery: last.delivery === run.delivery ? run.delivery : 'unknown'
+      }
+    }
   }
   if (Object.values(result.latestBySchedule).some(run => run.delivery === 'unknown')) {
     flags.add('delivery_unknown')
@@ -133,7 +146,7 @@ function observe(result: Observation, flags: Set<string>) {
 
 function order(a: string, b: string) { return a < b ? -1 : a > b ? 1 : 0 }
 
-function compare(history: readonly Observation[], current: Snapshot, cutoff: number): Observation {
+function compare(history: readonly HistoryEntry[], current: Snapshot, cutoff: number): Observation {
   const result = { ...empty('initial'), current }
   const flags = new Set<string>()
   const ranked: Ranked[] = []
@@ -158,9 +171,12 @@ function compare(history: readonly Observation[], current: Snapshot, cutoff: num
     }
     if (expired) continue
     if (!baseline) {
-      if (previous && previous.domains[domain].scopeKey !== source.scopeKey) flags.add(`${domain}_new_baseline`)
+      // A failed read can be the first attempt in a replacement scope.
+      if (history.some(({ current: scan }) => Date.parse(scan.capturedAt) > cutoff
+          && scan.domains[domain].status === 'complete')) flags.add(`${domain}_new_baseline`)
       continue
     }
+    if (baseline.rulesVersion !== current.rulesVersion) flags.add('rules_changed')
     result.comparedAgainst[domain] = baseline.scanId
     if (history[i + 1]) {
       result.gapSince[domain] = history[i + 1].current.capturedAt
@@ -195,19 +211,16 @@ export function step(state: State, raw: string): { state: State, result: Result 
     if (!(error instanceof ValidationError)) throw error
     return { state, result: empty('reject', error.code) }
   }
-  const { schedules, grants, sharing, runs, memory } = current.domains
+  const { schedules, grants, sharing, runs } = current.domains
   for (const rows of [schedules.data, grants.data, sharing.data, runs.data?.records]) {
     rows?.sort((a, b) => order(a.key, b.key))
   }
-  // Signed zero has no separate meaning for either non-negative count.
-  if (memory.data?.files === 0) memory.data.files = 0
-  if (memory.data?.bytes === 0) memory.data.bytes = 0
-
   const profile = `${current.platform}:${current.profileKey}`
   const history = state.get(profile) ?? []
   const replay = history.find(item => item.current.scanId === current.scanId)
   if (replay) {
     if (!isDeepStrictEqual(replay.current, current)) return { state, result: empty('reject', 'id_conflict') }
+    if (!('mode' in replay)) return { state, result: empty('reject', 'prior_expired') }
     return { state, result: { ...empty('replay', 'reuse_previous_result'), original: structuredClone(replay) } }
   }
   const last = history.at(-1)?.current
@@ -216,7 +229,14 @@ export function step(state: State, raw: string): { state: State, result: Result 
   // Use each observation's own age. A newer failed attempt cannot extend a baseline.
   const cutoff = Date.parse(current.capturedAt) - lifetime
   const result = compare(history, current, cutoff)
-  const fresh = history.filter(item => Date.parse(item.current.capturedAt) > cutoff)
+  const fresh: HistoryEntry[] = []
+  for (const item of history) {
+    if (Date.parse(item.current.capturedAt) <= cutoff) continue
+    // Never replay a cached comparison containing expired before-values.
+    // Its current facts remain eligible as an independent, newer reference.
+    const expired = 'mode' in item && Object.values(item.lastComplete).some(date => Date.parse(date) <= cutoff)
+    fresh.push(expired ? { current: item.current } : item)
+  }
 
   const next = new Map(state)
   next.set(profile, [...fresh, structuredClone(result)])

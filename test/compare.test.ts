@@ -113,6 +113,26 @@ test('only the incomplete source expires when other inventories were rechecked',
   assert.equal(result.compatibleDomainCount, 3)
 })
 
+test('a cached comparison cannot replay its expired baseline through a newer scan', () => {
+  const changed = fixture('changed')
+  const second = apply(first, changed)
+  const failed = fixture('allFailed')
+  failed.capturedAt = '2026-04-01T09:00:00Z'
+  const { state } = apply(second.state, failed)
+  const replay = apply(state, changed)
+  assert.equal(replay.state, state)
+  assert.equal(replay.result.mode, 'reject')
+  assert.deepEqual(replay.result.flags, ['prior_expired'])
+  assert.equal(replay.result.original, undefined)
+  assert.ok(!JSON.stringify([...state.values()]).includes(snapshots.base.scanId))
+  const recovery = fixture('restored')
+  recovery.capturedAt = '2026-04-01T10:00:00Z'
+  const result = apply(state, recovery).result
+  assert.equal(result.comparedAgainst.grants, changed.scanId)
+  assert.equal(result.comparedAgainst.sharing, undefined)
+  assert.equal(result.gapSince.grants, failed.capturedAt)
+})
+
 test('a first complete list after a failed first scan establishes the same scope', () => {
   const initialFailure = apply(initialState(), fixture('allFailed'))
   const result = apply(initialFailure.state, fixture('restored')).result
@@ -128,6 +148,20 @@ test('returning to a scope skips incompatible observations without exposing thei
   assert.equal(restored.comparedAgainst.grants, snapshots.base.scanId)
   assert.equal(restored.gapSince.grants, snapshots.newScope.capturedAt)
   assert.deepEqual(restored.changes, [])
+})
+
+test('a failed read cannot hide a scope or interpretation change on recovery', () => {
+  const newScope = fixture('newScope')
+  const outage = fixture('allFailed')
+  outage.domains.grants.scopeKey = newScope.domains.grants.scopeKey
+  outage.rulesVersion = newScope.rulesVersion = 2
+  newScope.capturedAt = '2026-03-04T09:00:00Z'
+  const result = apply(apply(first, outage).state, newScope).result
+  assert.ok(result.flags.includes('grants_new_baseline'))
+  assert.ok(result.flags.includes('rules_changed'))
+  assert.equal(result.lastComplete.grants, undefined)
+  assert.equal(result.comparedAgainst.sharing, snapshots.base.scanId)
+  assert.deepEqual(result.changes, [])
 })
 
 test('scan IDs are partitioned by owner and platform before replay lookup', () => {
@@ -211,6 +245,22 @@ test('sample evidence keeps each stage independent and selects by instant, ignor
   assert.equal(result.latestBySchedule[run.scheduleKey].delivery, 'unknown')
   assert.equal(result.changes.length, 2)
   assert.deepEqual(apply(first, fixture('empty')).result.latestBySchedule, {})
+})
+
+test('simultaneous conflicting attempts cannot imply a confirmed outcome by key order', () => {
+  const scan = fixture('changed')
+  const records = scan.domains.runs.data!.records
+  const [run] = records
+  run.delivery = 'confirmed'
+  records.push({ ...run, key: 'ffffffffffffffff', check: 'blocked', delivery: 'failed' })
+  const result = apply(first, scan).result
+  assert.deepEqual(result.latestBySchedule[run.scheduleKey], {
+    startedAt: run.startedAt, technical: 'succeeded', check: 'unknown', delivery: 'unknown'
+  })
+  assert.ok(result.flags.includes('delivery_unknown'))
+  assert.equal(result.current!.domains.runs.data!.records[0].delivery, 'confirmed')
+  records.reverse()
+  assert.deepEqual(apply(first, scan).result, result)
 })
 
 test('frequent system activity cannot stand in for an unobserved weekly personal task', () => {

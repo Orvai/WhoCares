@@ -193,7 +193,11 @@ export function parseSnapshot(raw: string): Snapshot {
   }
   if (!matchesSchema(parsed)) throw new ValidationError()
   const snapshot = parsed as Snapshot
-  const { schedules, grants, sharing, runs } = snapshot.domains
+  const { schedules, grants, sharing, runs, memory } = snapshot.domains
+  // Signed zero has no separate meaning for counts. Normalize it for every
+  // consumer, including callers that validate snapshots without a comparison.
+  if (memory.data?.files === 0) memory.data.files = 0
+  if (memory.data?.bytes === 0) memory.data.bytes = 0
   unique(schedules.data)
   unique(grants.data)
   unique(sharing.data)

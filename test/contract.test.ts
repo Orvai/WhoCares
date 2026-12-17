@@ -128,6 +128,11 @@ test('integers must be exact before rounding, including exponent notation', () =
   for (const rulesVersion of [0, 10000, 1.1]) reject(JSON.stringify({ ...fixtures.base, rulesVersion }))
 })
 
+test('the parser normalizes signed-zero counts before handing data to consumers', () => {
+  const input = raw.replace('"files":32', '"files":-0').replace('"bytes":196608', '"bytes":-0.00e-200')
+  assert.deepEqual(parseSnapshot(input).domains.memory.data, { files: 0, bytes: 0 })
+})
+
 test('guard input size, nesting and array limits without truncating full inventories', () => {
   const limit = raw.padEnd(2 * 1024 * 1024, ' ')
   assert.deepEqual(parseSnapshot(limit), fixtures.base)
